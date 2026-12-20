@@ -91,12 +91,12 @@ contract starts a provider-owned Runner without shell or workspace hooks. Core
 resolves the saved lease, connects through PRP, and verifies stop before lease
 cleanup. The provider owns the installed agent home and retained session files;
 data transfer is outside task execution. See the
-[plugin contract](../../doc/plugins/PLUGIN_RUNNER_EXECUTION.md).
+[plugin contract](../../doc/plugins/REFERENCE.md#source-doc-plugins-plugin-runner-execution).
 The [fake-provider integration](../../server/src/__tests__/plugin-runner-task.integration.test.ts)
 checks acquisition, SDK dispatch, scope denial, stop proof and deletion recovery.
 Its WebSocket is mocked; it does not qualify a live provider or a real Runner handshake.
 Controller replacement reuses a surviving plugin task's active lease and Runner
-identity. Follow the [remote continuity recipe](../../doc/testing-native-remote-continuity.md#replacing-the-main-server)
+identity. Follow the [remote continuity recipe](../../doc/OPERATIONS.md#source-doc-testing-native-remote-continuity--replacing-the-main-server)
 to verify recovery across main-server replacement.
 
 For a same-run retry on a replacement plugin task, verify that the retained

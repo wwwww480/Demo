@@ -4,7 +4,7 @@ Product map: [Task creation and lifecycle](../feature-map/tasks.md).
 
 Feature ID: `tasks`.
 
-Optional [agent interaction restrictions](../../doc/agent-interaction-permissions.md)
+Optional [agent interaction restrictions](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-interaction-permissions)
 add sender and recipient checks to assignments, comments, task mutations and
 structured mentions. Current assignment establishes ownership. Self-claim and
 reassignment also check the previous owner; child placement checks the parent.

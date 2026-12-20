@@ -163,6 +163,6 @@ revocation/company authorization after wake, truthful retry failures, and return
 to idle after successful API activity ends. Brokered GitHub bot wake uses the
 existing durable connector queue and exact registration ownership. Direct
 webhooks, persistent transports and personal GitHub credential continuity retain
-their explicit dependencies. [Source protocol](../../doc/idle-incoming-wake.md)
+their explicit dependencies. [Source protocol](../../doc/IDLE-WORK.md#source-doc-idle-incoming-wake)
 and [local fixtures](../../server/src/__tests__/idle-incoming-wake.test.ts) cover
 these boundaries; they do not establish deployed host/database suspension.

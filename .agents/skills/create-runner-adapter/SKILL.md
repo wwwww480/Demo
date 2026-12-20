@@ -15,8 +15,8 @@ behind a Runner harness driver. Preserve existing direct adapters and historical
 records as compatibility constraints; do not route this work through their
 package-authoring recipe or migrate agents as a side effect.
 
-The complete procedure is the [Runner integration playbook](../../../doc/RUNNER-INTEGRATION-PLAYBOOK.md).
-Use its [working templates](../../../doc/runner-integration-templates.md) for the
+The complete procedure is the [Runner integration playbook](../../../doc/AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook).
+Use its [working templates](../../../doc/AGENTS-AND-RUNS-2.md#source-doc-runner-integration-templates) for the
 release contract, capability inventory, acceptance ledger, and failure record.
 These repository files contain the decision rules and test criteria themselves.
 No private chat, task, prior campaign, or separate private repository is required.

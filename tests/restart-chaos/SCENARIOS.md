@@ -798,7 +798,7 @@ creates it. Results go to `results/<wave>-cf/` (`SUMMARY.md`, `<task>.config-gra
 
 Settings that CF3 does not break, and why, are listed in `CONFIG_REFERENCES_NOT_BROKEN`
 and in every wave summary. CF4 (an instance aged by an older release) is designed in
-[`doc/plans/2026-11-09-chaos-config-and-aged-state-faults.md`](../../doc/plans/2026-11-09-chaos-config-and-aged-state-faults.md).
+[`doc/plans/2026-11-09-chaos-config-and-aged-state-faults.md`](../../doc/PLANS-6.md#source-doc-plans-2026-11-09-chaos-config-and-aged-state-faults).
 
 ## Cloud storage (`--storage s3`, `--storage-faults`)
 

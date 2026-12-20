@@ -172,7 +172,7 @@ If you want to contribute a feature:
 
 - Check [ROADMAP.md](ROADMAP.md) first
 - Start the discussion in Discord -> `#dev` before writing code
-- If the idea fits as an extension, prefer building it with the [plugin system](doc/plugins/PLUGIN_SPEC.md)
+- If the idea fits as an extension, prefer building it with the [plugin system](doc/plugins/REFERENCE.md#source-doc-plugins-plugin-spec)
 - If you want to show a possible direction, reference implementations are welcome as feedback, but they generally will not be merged directly into core
 
 Bugs, docs improvements, and small targeted improvements are still the easiest path to getting merged, and we really do appreciate them.

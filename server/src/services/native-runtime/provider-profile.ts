@@ -482,6 +482,14 @@ export function resolvePaperclipRunnerProviderProfile(
     );
   }
 
+  if (!["codex", "claude_managed", "acpx"].includes(candidate)
+      || (candidate === "acpx" && !["claude", "codex"].includes(String(config.acpxAgent ?? "claude")))) {
+    throw new PaperclipRunnerProviderProfileError(
+      "paperclip_runner_provider_unsupported",
+      "This snapshot keeps Claude and Codex providers.",
+    );
+  }
+
   if (candidate === "cursor_cloud") {
     const model = optionalString(config.model);
     if (!model) throw new PaperclipRunnerProviderProfileError("paperclip_runner_cursor_cloud_model_required", "Cursor Cloud requires an explicit model. Select a model before testing or assigning work.");

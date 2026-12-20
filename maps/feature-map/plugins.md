@@ -54,7 +54,7 @@ Manual: Open the contributed page by navigation and cold deep link, perform a ha
 
 - Installing a plugin does not authorize every host capability or external action.
 - Runtime synchronization is opt-in and uses durable resource delivery. See
-  [the contract](../../doc/plugins/AGENT_RUNTIME_SYNC.md) and
+  [the contract](../../doc/plugins/REFERENCE.md#source-doc-plugins-agent-runtime-sync) and
   [database regressions](../../server/src/__tests__/agent-runtime-hooks.test.ts).
 - Plugin-provided routes are dynamic; this map covers the host lifecycle, not every third-party feature.
 - Environment-driver plugins also need the [environment](./execution-environments.md) checks.

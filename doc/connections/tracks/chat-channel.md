@@ -4,7 +4,7 @@ A tool connection gives an agent actions it can call. A **chat channel connector
 
 A provider can offer both a tool connection and a chat channel (e.g., Slack user MCP vs. Slack bot channel); keep them separate and do not assume one implements the other.
 
-> **Companion UX doc:** Also follow [CHAT-CONNECTOR-UX.md](../CHAT-CONNECTOR-UX.md) for step navigation, footer layout, credential instructions, provider handoffs, identity linking, optional message tests, and management pages.
+> **Companion UX doc:** Also follow [CHAT-CONNECTOR-UX.md](../CATALOG-A-M.md#source-doc-connections-chat-connector-ux) for step navigation, footer layout, credential instructions, provider handoffs, identity linking, optional message tests, and management pages.
 >
 > **Voice note:** Experimental voice connections use the same company-scoped channel endpoints, vault, task bindings, delivery ledger, and publications with `transport: voice` and an explicit runtime rather than Chat SDK. Never expose voice transport as an MCP tool connection.
 
@@ -12,7 +12,7 @@ A provider can offer both a tool connection and a chat channel (e.g., Slack user
 
 - Reuse company-scoped endpoints, verified identity links, task/conversation bindings, durable interactions, publication queues, and response-delivery receipts.
 - Keep provider payloads, UI limits, and callback protocols in their platform module; follow [chat-channel-platform-boundaries.mdc](../../../rules/chat-channel-platform-boundaries.mdc).
-- For Slack bot task tools, see [SLACK-TASK-TOOLS.md](../SLACK-TASK-TOOLS.md). For automatic Slack app setup, see [SLACK-AUTOMATIC-SETUP.md](../SLACK-AUTOMATIC-SETUP.md).
+- For Slack bot task tools, see [SLACK-TASK-TOOLS.md](../CATALOG-N-Z.md#source-doc-connections-slack-task-tools). For automatic Slack app setup, see [SLACK-AUTOMATIC-SETUP.md](../CATALOG-N-Z.md#source-doc-connections-slack-automatic-setup).
 
 ## Cover Every User-Question Form
 
@@ -30,7 +30,7 @@ For a new channel, build a capability matrix from the current shared interaction
 
 ## Question Experience Inventory (Q01–Q11)
 
-These IDs are shared with [CHAT-QUESTION-COVERAGE.md](../CHAT-QUESTION-COVERAGE.md):
+These IDs are shared with [CHAT-QUESTION-COVERAGE.md](../VERIFICATION.md#source-doc-connections-chat-question-coverage):
 
 | ID | Experience | Preferred interaction when supported |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Also cover applicable variants under each ID: runtime input vs. composer vs. leg
 
 ## Choose and Record the Best Available Response Path
 
-Maintain a per-provider matrix linked from [CHAT-QUESTION-COVERAGE.md](../CHAT-QUESTION-COVERAGE.md):
+Maintain a per-provider matrix linked from [CHAT-QUESTION-COVERAGE.md](../VERIFICATION.md#source-doc-connections-chat-question-coverage):
 - Every applicable form needs a usable path from the originating conversation: native controls, structured reply flow, or an explicit link to the exact Paperclip question/review surface. Silently omitting a request is a defect.
 - Show the actual question and context, preserve validation and editable drafts, respect provider block/option/modal limits (with an excerpt + Paperclip link for oversized forms — never silent truncation), and keep saved answers/verdicts readable after controls settle.
 - Apply safe external-text projection and audience rules; keep secrets/restricted content on the authenticated Paperclip surface.
@@ -77,6 +77,6 @@ Produce a browsable HTML gallery (or equivalent) capturing **actual provider scr
 - **Answered:** settled card with permitted saved answer/labels/verdicts/reasons + resumed result or review receipt.
 - **Handoffs & artifacts:** click review and created-result links and verify the authenticated destination and created artifact.
 
-Correlate captures with saved responses, actor/authority, continuation count, and delivery receipts. Record candidate revision, date, adapter config, live-model vs. fixture status, and retained failure history. Update [CHAT-QUESTION-COVERAGE.md](../CHAT-QUESTION-COVERAGE.md).
+Correlate captures with saved responses, actor/authority, continuation count, and delivery receipts. Record candidate revision, date, adapter config, live-model vs. fixture status, and retained failure history. Update [CHAT-QUESTION-COVERAGE.md](../VERIFICATION.md#source-doc-connections-chat-question-coverage).
 
 When measuring chat response speed, measure queue time, runner preparation, provider turn time, checkpoint/finalization, and provider publication separately.

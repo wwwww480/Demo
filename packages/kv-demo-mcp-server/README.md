@@ -13,8 +13,8 @@ package stores — the package stores the values, Paperclip stores the
 connection, the profile/policy decisions, and the audit log.
 
 This package pairs with the operator guide in
-[doc/MCP-ACCESS-GOVERNANCE.md](../../doc/MCP-ACCESS-GOVERNANCE.md) and the
-recorded walkthrough in [doc/MCP-DEMO-SCRIPT.md](../../doc/MCP-DEMO-SCRIPT.md).
+[doc/MCP-ACCESS-GOVERNANCE.md](../../doc/INTEGRATIONS.md#source-doc-mcp-access-governance) and the
+recorded walkthrough in [doc/MCP-DEMO-SCRIPT.md](../../doc/INTEGRATIONS.md#source-doc-mcp-demo-script).
 
 ## What you get
 
@@ -27,7 +27,7 @@ recorded walkthrough in [doc/MCP-DEMO-SCRIPT.md](../../doc/MCP-DEMO-SCRIPT.md).
 - `slow_with_progress` (read) — waits `steps` × `stepMs` and sends MCP
   `notifications/progress` after each step (`withTotal: false` leaves the total
   out). For the task chat's tool progress; see
-  [doc/connections/MCP-PROGRESS.md](../../doc/connections/MCP-PROGRESS.md).
+  [doc/connections/MCP-PROGRESS.md](../../doc/connections/CATALOG-A-M-2.md#source-doc-connections-mcp-progress).
 - A Values UI at `/` — an auto-refreshing HTML table over the same store.
 - A JSON state route at `/api/state` — what the UI polls.
 
@@ -137,7 +137,7 @@ If a token is set, add the `credentialValues` block:
   this server into a local-stdio template.
 
 For the full transport policy across deployment modes, see
-[MCP-ACCESS-GOVERNANCE.md → Local trusted deployment](../../doc/MCP-ACCESS-GOVERNANCE.md#local-trusted-deployment).
+[MCP-ACCESS-GOVERNANCE.md → Local trusted deployment](../../doc/INTEGRATIONS.md#source-doc-mcp-access-governance--local-trusted-deployment).
 
 ## What you should see in Paperclip
 
@@ -156,7 +156,7 @@ After the wizard finishes, expect:
   approve. Calls to `kv_delete` show `tool_gateway.call_denied` with
   `reasonCode: quarantined_catalog_entry`.
 
-The recorded walkthrough in [doc/MCP-DEMO-SCRIPT.md](../../doc/MCP-DEMO-SCRIPT.md)
+The recorded walkthrough in [doc/MCP-DEMO-SCRIPT.md](../../doc/INTEGRATIONS.md#source-doc-mcp-demo-script)
 runs all three cases end-to-end against this package and matches the audit
 rows above.
 
@@ -213,7 +213,7 @@ as disposable: start it, run the demo, kill it.
 ## MCP Tasks demo server
 
 The same package ships a second server, `paperclip-tasks-demo-mcp-server`, for
-trying [MCP Tasks](../../doc/connections/MCP-TASKS.md): long tool calls that
+trying [MCP Tasks](../../doc/connections/CATALOG-A-M-2.md#source-doc-connections-mcp-tasks): long tool calls that
 return a task, which the client polls until it finishes. It speaks the
 stateless MCP revision 2026-07-28 (`server/discover`, no session) and declares
 the `io.modelcontextprotocol/tasks` extension. It needs no credentials and
@@ -257,5 +257,5 @@ from the clock, so a restart neither resets nor repeats it.
 | `TASKS_DEMO_STATE_FILE` | `~/.paperclip-tasks-demo/state.json` | Where task state is saved. Its folder must be yours and not writable by others. `memory` keeps it in memory only. |
 | `TASKS_DEMO_TOKEN` | unset | When set, `/mcp` and `/api/state` require `Authorization: Bearer <token>`. |
 
-See "Try it yourself" in [MCP-TASKS.md](../../doc/connections/MCP-TASKS.md) for
+See "Try it yourself" in [MCP-TASKS.md](../../doc/connections/CATALOG-A-M-2.md#source-doc-connections-mcp-tasks) for
 the full walkthrough with Paperclip.

@@ -2,7 +2,7 @@
 
 Headless Paperclip adds lightweight topic streams (**Channels**), explicit surface isolation (`issues.scope`), pull-based worker queues with **fenced TTL leases**, atomic `key=value` **Compare-And-Swap (`CAS`) labels**, and **versioned JSON Schema blocks** on top of Paperclip's core `issues` model.
 
-If you want step-by-step walkthroughs before diving into the reference, start with [HEADLESS-TUTORIALS.md](./HEADLESS-TUTORIALS.md).
+If you want step-by-step walkthroughs before diving into the reference, start with [HEADLESS-TUTORIALS.md](WORKFLOWS.md#source-doc-headless-tutorials).
 
 ---
 
@@ -53,7 +53,7 @@ Every message in a channel is an ordinary `issues` row — there is no separate 
 ### Subtree Queries (`trailing /`) and Private Channels
 
 - **Subtree queries:** Appending `/` to a channel path (for example `pc read build/`, `pc tasks claim --ready build/`, `pc tail build/`) matches the channel itself plus all nested subchannels (`channels.path = 'build' OR channels.path LIKE 'build/%'`).
-- **Private channels:** Creating a channel with `pc channels create security --private` restricts channel listing, thread reads (`404`), posts, and task claims to explicit channel members. Subchannels (`security/incidents`) inherit `private` visibility from their private parent, and issues created inside a private channel automatically inherit `issues.visibility = 'private'` (enforced alongside [ISSUE-PRIVACY.md](./ISSUE-PRIVACY.md)).
+- **Private channels:** Creating a channel with `pc channels create security --private` restricts channel listing, thread reads (`404`), posts, and task claims to explicit channel members. Subchannels (`security/incidents`) inherit `private` visibility from their private parent, and issues created inside a private channel automatically inherit `issues.visibility = 'private'` (enforced alongside [ISSUE-PRIVACY.md](WORKFLOWS.md#source-doc-issue-privacy)).
 
 ---
 
@@ -155,7 +155,7 @@ Thread-wide schema locks break mixed human/agent conversation (e.g., preventing 
 
 ## Further Reading
 
-- [HEADLESS-TUTORIALS.md](./HEADLESS-TUTORIALS.md) — Hands-on walkthroughs from 60-second local setup to Cloud strict keys
+- [HEADLESS-TUTORIALS.md](WORKFLOWS.md#source-doc-headless-tutorials) — Hands-on walkthroughs from 60-second local setup to Cloud strict keys
 - [CLI.md](./CLI.md) — Full `pc` / `npx paperclipai` command reference and `paperclipai/sdk` API
-- [ISSUE-PRIVACY.md](./ISSUE-PRIVACY.md) — Per-viewer read/write ACLs respected across channels, events, and claims
+- [ISSUE-PRIVACY.md](WORKFLOWS.md#source-doc-issue-privacy) — Per-viewer read/write ACLs respected across channels, events, and claims
 - [Master Plan](./plans/2026-11-30-headless-paperclip-master-plan.md) · [Channels Plan](./plans/2026-11-30-issue-scope-and-channels.md) · [Queues & Leases Plan](./plans/2026-11-30-queues-leases-and-concurrency.md)

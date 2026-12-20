@@ -7,33 +7,33 @@ Start here when adding a provider:
 
 Chat and email channels: [conversation-channel contract](./tracks/chat-channel.md),
 [question inventory and quality bar](./tracks/chat-channel.md#question-experience-inventory-q01q11),
-and [per-provider question coverage index](./CHAT-QUESTION-COVERAGE.md).
+and [per-provider question coverage index](VERIFICATION.md#source-doc-connections-chat-question-coverage).
 
 Runtime authentication: [AI Connections](./AI-CONNECTIONS.md).
 
 MCP protocol versions (2026-07-28 stateless MCP and older handshake servers):
-[MCP-PROTOCOL-VERSIONS.md](./MCP-PROTOCOL-VERSIONS.md).
+[MCP-PROTOCOL-VERSIONS.md](CATALOG-A-M-2.md#source-doc-connections-mcp-protocol-versions).
 
-MCP extensions: [MCP Apps](./MCP-APPS.md) (interactive views in the task chat),
-[MCP Skills](./MCP-SKILLS.md) (skills that connected apps publish, reviewed
-by the board and delivered to agents), [MCP Tasks](./MCP-TASKS.md) (long
+MCP extensions: [MCP Apps](CATALOG-A-M-2.md#source-doc-connections-mcp-apps) (interactive views in the task chat),
+[MCP Skills](CATALOG-A-M-2.md#source-doc-connections-mcp-skills) (skills that connected apps publish, reviewed
+by the board and delivered to agents), [MCP Tasks](CATALOG-A-M-2.md#source-doc-connections-mcp-tasks) (long
 provider calls that survive timeouts, restarts, and deploys),
-[MCP elicitation](./MCP-ELICITATION.md) (an app's question to the person,
-answered in the task chat), and [Machine sign-in](./MCP-CLIENT-CREDENTIALS.md)
+[MCP elicitation](CATALOG-A-M-2.md#source-doc-connections-mcp-elicitation) (an app's question to the person,
+answered in the task chat), and [Machine sign-in](CATALOG-A-M-2.md#source-doc-connections-mcp-client-credentials)
 (OAuth client credentials for organization connections where no person signs
 in).
 
-[Machine sign-in](./MCP-CLIENT-CREDENTIALS.md) (OAuth client credentials for
+[Machine sign-in](CATALOG-A-M-2.md#source-doc-connections-mcp-client-credentials) (OAuth client credentials for
 organization connections where no person signs in).
 
 Long-term memory: [Experimental memory connectors](./MEMORY.md).
 
 Provider notes: [Google Workspace](./GOOGLE-WORKSPACE.md),
-[Gmail](./GMAIL.md), [AWS](./AWS.md), [Asana](./ASANA.md), [LinkedIn](./LINKEDIN.md), [Sentry](./SENTRY.md), [PostHog](./POSTHOG.md), [Braintrust](./BRAINTRUST.md), [Neon](./NEON.md), [Superagent](./SUPERAGENT.md), [Gauge](./GAUGE.md), [Ditto](./DITTO.md), [Circleback](./CIRCLEBACK.md),
-[1Password](./1PASSWORD.md), [Unikraft](./UNIKRAFT.md), [AgentMail](./AGENTMAIL.md), [Telem.AI](./TELEM.md), [iMessage Photon](./IMESSAGE-PHOTON.md),
-[Enterpret](./ENTERPRET.md), [Supabase](./SUPABASE.md), and
-[Vercel](./vercel.md). Optional credential custody:
-[Vercel Connect](./VERCEL-CONNECT.md).
+[Gmail](CATALOG-A-M.md#source-doc-connections-gmail), [AWS](CATALOG-A-M.md#source-doc-connections-aws), [Asana](CATALOG-A-M.md#source-doc-connections-asana), [LinkedIn](CATALOG-A-M-2.md#source-doc-connections-linkedin), [Sentry](CATALOG-N-Z.md#source-doc-connections-sentry), [PostHog](CATALOG-N-Z.md#source-doc-connections-posthog), [Braintrust](CATALOG-A-M.md#source-doc-connections-braintrust), [Neon](CATALOG-N-Z.md#source-doc-connections-neon), [Superagent](CATALOG-N-Z.md#source-doc-connections-superagent), [Gauge](CATALOG-A-M.md#source-doc-connections-gauge), [Ditto](CATALOG-A-M.md#source-doc-connections-ditto), [Circleback](CATALOG-A-M.md#source-doc-connections-circleback),
+[1Password](VERIFICATION.md#source-doc-connections-1password), [Unikraft](CATALOG-N-Z.md#source-doc-connections-unikraft), [AgentMail](CATALOG-A-M.md#source-doc-connections-agentmail), [Telem.AI](CATALOG-N-Z.md#source-doc-connections-telem), [iMessage Photon](CATALOG-A-M-2.md#source-doc-connections-imessage-photon),
+[Enterpret](CATALOG-A-M.md#source-doc-connections-enterpret), [Supabase](CATALOG-N-Z.md#source-doc-connections-supabase), and
+[Vercel](CATALOG-N-Z.md#source-doc-connections-vercel). Optional credential custody:
+[Vercel Connect](CATALOG-N-Z.md#source-doc-connections-vercel-connect).
 
 Post-read action: classify a new integration request, pick the right Paperclip
 layer to change, and avoid creating a parallel connection framework.
@@ -50,7 +50,7 @@ substrate on the PAP-10341 branch canonical:
 - **D2: one credential authority per connection, brokered projections.** The
   default is the Paperclip instance vault: durable third-party credentials live
   in `company_secrets` as secret refs. A reviewed remote MCP method may instead
-  opt in to [Vercel Connect](./VERCEL-CONNECT.md), in which case Vercel is the
+  opt in to [Vercel Connect](CATALOG-N-Z.md#source-doc-connections-vercel-connect), in which case Vercel is the
   durable credential authority and Paperclip stores only the connector reference
   and redacted grant metadata. A connection must never mix those two sources.
   Adapter config, plugin config, harness credential files, and run environments
@@ -120,7 +120,7 @@ identity-service documentation or re-deriving it.
 | **P2. Connections (Apps)** | *What may your agents touch?* | Paperclip App instances (`tool_connections`), acquired via the **connect broker** for hosted + self-hosted | Rich-scope, long-lived resource tokens in the **instance's** encrypted vault; per-agent grants; risk-tier policy defaults |
 | **P3. Login with Paperclip** | *Who may authenticate against us?* | `paperclip-id` OIDC provider + DB-backed client registry | Our ES256 ID/access tokens issued *by* us to registered RPs (instances, the broker, future third parties) |
 
-Everything in `doc/connections/` — the [First-30 matrix](./FIRST-30-MATRIX.md),
+Everything in `doc/connections/` — the [First-30 matrix](VERIFICATION.md#source-doc-connections-first-30-matrix),
 the [connection authoring playbook](./CONNECTOR-PLAYBOOK.md) and its track guides, and the connect-broker work —
 lives on **plane P2**. It never acquires, stores, or brokers a P1 sign-in token.
 
@@ -181,15 +181,15 @@ not own durable tokens.
 
 ## Canonical Docs
 
-- [Glossary](./GLOSSARY.md) defines product and internal terms.
+- [Glossary](VERIFICATION.md#source-doc-connections-glossary) defines product and internal terms.
 - [Identity vs. connections](#identity-vs-connections) is the public statement
   of the P1/P2/P3 boundary and the D7 standing rule for connections work.
-- [Security threat model](./SECURITY-THREAT-MODEL.md) harvests the keeper from
+- [Security threat model](CATALOG-N-Z.md#source-doc-connections-security-threat-model) harvests the keeper from
   [PAP-2359](/PAP/issues/PAP-2359) and maps it onto Apps v2.
-- [First-30 matrix](./FIRST-30-MATRIX.md) harvests the keeper from
+- [First-30 matrix](VERIFICATION.md#source-doc-connections-first-30-matrix) harvests the keeper from
   [PAP-2432](/PAP/issues/PAP-2432) and is the source matrix for connector
   playbook work.
-- [Connecting any remote MCP server](./GENERIC-REMOTE-MCP.md) is the baseline:
+- [Connecting any remote MCP server](CATALOG-A-M.md#source-doc-connections-generic-remote-mcp) is the baseline:
   how an operator connects a standards-compliant remote MCP endpoint with no
   Paperclip code change, and how sign-in resolves a client.
 - [Connection authoring playbook](./CONNECTOR-PLAYBOOK.md) (paired with the
@@ -198,10 +198,10 @@ not own durable tokens.
   Phase 0 primary-source research and product alignment, universal security and
   UX invariants, production validation, and routing into the modular track
   guides under `doc/connections/tracks/`.
-- [Vercel Connect operator guide](./VERCEL-CONNECT.md) documents the optional
+- [Vercel Connect operator guide](CATALOG-N-Z.md#source-doc-connections-vercel-connect) documents the optional
   external credential source, deployment flags, runtime resolution, recovery,
   and smoke requirements.
-- [MCP access governance](../MCP-ACCESS-GOVERNANCE.md) remains the operator
+- [MCP access governance](../INTEGRATIONS.md#source-doc-mcp-access-governance) remains the operator
   runbook for the current gateway, profile, policy, approval, runtime, and audit
   APIs.
 
@@ -226,4 +226,4 @@ valid product gap, retarget it to an active Apps v2 issue or close it as
 superseded with a link to the replacement.
 
 For Slack chat bot creation, installation, recovery, and live qualification, see
-[Automatic Slack app setup](SLACK-AUTOMATIC-SETUP.md).
+[Automatic Slack app setup](CATALOG-N-Z.md#source-doc-connections-slack-automatic-setup).

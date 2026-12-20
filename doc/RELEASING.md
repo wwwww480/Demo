@@ -16,7 +16,7 @@ The release model is now commit-driven:
    soak, and moved to the versioned name after the stable ships.
 6. Only stable releases get GitHub Releases.
 
-The user-facing guide to the channels is [`CHANNELS.md`](CHANNELS.md).
+The user-facing guide to the channels is [`CHANNELS.md`](WORKFLOWS.md#source-doc-channels).
 
 ## Versioning Model
 
@@ -413,7 +413,7 @@ exact-source gate and signing apply on both paths.
 
 For merge-group qualification and the queue's activation, configuration,
 repair, and rollback procedure, follow the
-[CI workflow runbook](ci-workflows.md#enable-the-queue-after-the-workflow-change-lands).
+[CI workflow runbook](OPERATIONS.md#source-doc-ci-workflows).
 Complete its readiness checks before adding the queue rule.
 
 The queue can land a commit while its image is still building. The
@@ -656,6 +656,6 @@ Then fix forward with a new stable release.
 - [`scripts/release-package-map.mjs`](../scripts/release-package-map.mjs)
 - [`scripts/create-github-release.sh`](../scripts/create-github-release.sh)
 - [`scripts/rollback-latest.sh`](../scripts/rollback-latest.sh)
-- [`doc/RELEASE-CHECKLIST.md`](RELEASE-CHECKLIST.md)
+- [`doc/RELEASE-CHECKLIST.md`](OPERATIONS.md#source-doc-release-checklist)
 - [`doc/PUBLISHING.md`](PUBLISHING.md)
 - [`doc/RELEASE-AUTOMATION-SETUP.md`](RELEASE-AUTOMATION-SETUP.md)

@@ -2,7 +2,7 @@
 
 Ordinary provider packs now include pinned Cursor assets for Linux x64; no
 `--candidate-providers=cursor` flag is needed. Cursor admission is enabled after
-the [production readiness gates](../../doc/plans/2026-10-03-cursor-production-readiness.md)
+the [production readiness gates](../../doc/PLANS-3.md#source-doc-plans-2026-10-03-cursor-production-readiness)
 passed. The public CLI installation command is `paperclipai runtime setup cursor`;
 it runs explicitly on the execution host and is never an npm installation hook.
 

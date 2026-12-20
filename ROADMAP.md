@@ -10,7 +10,7 @@ We value community involvement and want to make sure contributor energy goes tow
 
 We may accept contributions in the areas below, but if you want to work on roadmap-level core features, please coordinate with us first in Discord (`#dev`) before writing code. Bugs, docs, polish, and tightly scoped improvements are still the easiest contributions to merge.
 
-If you want to extend Paperclip today, the best path is often the [plugin system](doc/plugins/PLUGIN_SPEC.md). Community reference implementations are also useful feedback even when they are not merged directly into core.
+If you want to extend Paperclip today, the best path is often the [plugin system](doc/plugins/REFERENCE.md#source-doc-plugins-plugin-spec). Community reference implementations are also useful feedback even when they are not merged directly into core.
 
 ## Milestones
 
@@ -52,7 +52,7 @@ Paperclip needs a clearer path from solo operator to real human teams. That mean
 
 ### ✅ Private tasks and projects
 
-Work is company-open by default. A task or project can be marked private so its title, discussion, documents, attachments, work products, and agent run traces are limited to named participants. Privacy flows through descendants, private projects have their own member lists, and assignment or sharing grants stay independent. See [Private tasks and projects](doc/ISSUE-PRIVACY.md).
+Work is company-open by default. A task or project can be marked private so its title, discussion, documents, attachments, work products, and agent run traces are limited to named participants. Privacy flows through descendants, private projects have their own member lists, and assignment or sharing grants stay independent. See [Private tasks and projects](doc/WORKFLOWS.md#source-doc-issue-privacy).
 
 ### ✅ Cloud / Sandbox agent support
 
@@ -100,7 +100,7 @@ Connect supported subscription accounts or API keys and choose personal defaults
 
 ### ✅ Shared Agents Use Personal GitHub Identities
 
-Shared agents can use the GitHub identity of the person whose instructions they are executing. Managed Git and GitHub operations resolve that identity through delegation and follow-up work, subject to connection permissions. See [GitHub identity during agent execution](doc/execution-github-identity.md).
+Shared agents can use the GitHub identity of the person whose instructions they are executing. Managed Git and GitHub operations resolve that identity through delegation and follow-up work, subject to connection permissions. See [GitHub identity during agent execution](doc/AGENTS-AND-RUNS.md#source-doc-execution-github-identity).
 
 ### ✅ Skill Version History & Restore
 

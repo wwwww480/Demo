@@ -5,7 +5,7 @@ products](../feature-map/documents-artifacts.md).
 
 Feature ID: `documents-artifacts`.
 
-[Agent interaction restrictions](../../doc/agent-interaction-permissions.md)
+[Agent interaction restrictions](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-interaction-permissions)
 apply to task document, attachment and work-product mutations, and to annotation
 comments. Newly submitted or changed structured mentions are checked separately.
 Initial content on a new task uses assignment authority. Existing read access

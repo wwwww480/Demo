@@ -165,7 +165,7 @@ Manual: dismiss and reopen a review, decide it from each entry point using fresh
 requests, and inspect the continuation's useful result. Always allow must show
 its scope; a future action with changed arguments should obey the saved rule.
 Provider failure must remain an approved decision with a failed execution.
-Real provider and model checks follow [Task reviews](../../doc/connections/TASK-REVIEWS.md#verification-workflows).
+Real provider and model checks follow [Task reviews](../../doc/connections/VERIFICATION.md#source-doc-connections-task-reviews--verification-workflows).
 
 ### `skill-test`
 

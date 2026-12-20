@@ -29,7 +29,7 @@ The live evidence below belongs to profile v11; it does not certify v14 artifact
 Historical release candidate (2026-10-04): **Cursor profile v11 passed local and Daytona qualification**.
 It ports snapshot `22c78242a4e0c2369fecf0c2dc4e7600fbad6706` onto mainline
 `dd868ed125cd709506dd9b29fca640a44d580501`, preserving newer recovery and owned
-warm agent-file handoff. The [readiness checklist](../plans/2026-10-03-cursor-production-readiness.md)
+warm agent-file handoff. The [readiness checklist](../PLANS-3.md#source-doc-plans-2026-10-03-cursor-production-readiness)
 records all ten local and all ten remote gates, including cleanup. The final
 public installed-package smoke is recorded separately there. The historical
 results below retain their own identities and limits.

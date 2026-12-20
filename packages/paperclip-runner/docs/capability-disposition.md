@@ -35,7 +35,7 @@ Every capability is classified as exactly one of:
   deliverable are always-agent-tool capabilities.
 - **`optional_agent_tool`** — the agent may have this tool, but only when a
   grant unlocks it. Absent the grant, the capability is not exposed and calling
-  it is denied. See [authorization and exposure](capability-authorization-and-exposure.md).
+  it is denied. See [authorization and exposure](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-authorization-and-exposure).
 
 The disposition is what makes the boundary legible: it states, per capability,
 whether an agent can act, must wait for the control plane, or needs a grant
@@ -80,5 +80,5 @@ contract cannot silently fall out of sync.
 ## Related
 
 - [Semantic tool catalog](capability-semantic-tools.md)
-- [Authorization and exposure](capability-authorization-and-exposure.md)
-- [Eval conformance](capability-eval-conformance.md)
+- [Authorization and exposure](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-authorization-and-exposure)
+- [Eval conformance](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-eval-conformance)

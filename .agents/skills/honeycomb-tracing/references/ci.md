@@ -1,6 +1,6 @@
 # Profile the full PR suite
 
-Use [doc/ci-profiling.md](../../../../doc/ci-profiling.md) as the maintained
+Use [doc/ci-profiling.md](../../../../doc/OPERATIONS.md#source-doc-ci-profiling) as the maintained
 operator runbook. This path exports recorded CI timing through Honeycomb's Events
 API; it does not require application OTLP settings or an application run UUID.
 

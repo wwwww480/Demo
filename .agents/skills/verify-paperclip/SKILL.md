@@ -193,7 +193,7 @@ surfaces. A full maintenance pass must exercise every mapped feature or report
 incomplete coverage.
 
 For Paperclip-assigned work, attach important proof through
-[the artifact workflow](../../../doc/AGENT-ARTIFACTS.md). Keep runtime results in
+[the artifact workflow](../../../doc/AGENTS-AND-RUNS.md#source-doc-agent-artifacts). Keep runtime results in
 the evidence directory or issue, not in the map. The generated
 `maps/generated/coverage.json` lists page references, not live test health.
 

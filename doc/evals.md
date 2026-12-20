@@ -187,7 +187,7 @@ lineage and owned runtime cleanup. Current support requires an attached
 self-hosted loopback macOS ARM64 candidate; fresh OAuth, Cloud/remote execution
 and global release qualification are separate gates.
 
-The bounded [personal Muse receiver probe](muse-personal-agent.md#bounded-24-hour-probe)
+The bounded [personal Muse receiver probe](PROVIDER-REFERENCE.md#source-doc-muse-personal-agent--bounded-24-hour-probe)
 uses ordinary task APIs and retained native receipts to measure unattended
 receiver behavior. It is a separate manual qualification probe, not a registered
 Product E2E campaign. Synthetic receiver tests cannot qualify personal Muse;
@@ -197,7 +197,7 @@ release gates.
 Paperclip has two live eval families with different questions, owners, and
 evidence. Choose the family before selecting a model, profile, or case.
 
-The explicit-only [native instruction consolidation comparison](plans/2026-10-03-native-completion-consolidation.md)
+The explicit-only [native instruction consolidation comparison](PLANS-3.md#source-doc-plans-2026-10-03-native-completion-consolidation)
 uses six Product E2E cells per source variant. It measures the completion
 constraint reduction separately from the earlier native tool-description
 trial. Provider-free start/resume payload capture is a byte measurement;
@@ -207,7 +207,7 @@ behavior.
 
 - **Runner Evals:** real Runner/provider behavior against a seeded mock control
   plane. Definitions live in `paperclip-evals/evals/paperclip-runner`; see the
-  [direct live protocol evals](../packages/paperclip-runner/docs/runner-protocol-live-evals.md).
+  [direct live protocol evals](../packages/paperclip-runner/docs/REFERENCE.md#source-packages-paperclip-runner-docs-runner-protocol-live-evals).
 - **Product E2E Evals:** real browser, Paperclip server, database, Runner,
   provider, and (where selected) Daytona, using an isolated instance and
   grading oracle. See [`tests/runner-e2e`](../tests/runner-e2e/README.md) and
@@ -356,7 +356,7 @@ The explicit-only [public MCP suite](../tests/runner-e2e/PUBLIC-MCP.md) evaluate
 paid assistant delegation, later retrieval, feedback, review, uncertain retries
 and permission boundaries. It uses the Product E2E fixtures, launcher, evidence
 packaging and dashboard, with separate external-assistant and team-worker billing.
-The [2026-10-01 results](plans/2026-10-01-public-mcp-paid-eval-results.md) retain
+The [2026-10-01 results](PLANS.md#source-doc-plans-2026-10-01-public-mcp-paid-eval-results) retain
 two complete model matrices, provenance, costs and the earlier failure history.
 
 Start with credential-free checks and a catalog listing. For Product E2E:
@@ -385,12 +385,12 @@ for the command, the TestOps Reliability plan and the before-release cadence.
 
 For Runner Evals, the narrowest useful local validation is the report program's
 help/validation path and the deterministic Runner checks documented in
-[`runner-workflow-evals.md`](../packages/paperclip-runner/docs/runner-workflow-evals.md).
+[`runner-workflow-evals.md`](../packages/paperclip-runner/docs/REFERENCE.md#source-packages-paperclip-runner-docs-runner-workflow-evals).
 Hosted direct live runs must use the default-branch workflow, an exact 40
 character `evals_sha`, an explicitly selected roster (or the maintained
 enabled `all` campaign), and the protected paid environment. The complete
 hosted command is intentionally kept in the workflow and
-[direct live protocol guide](../packages/paperclip-runner/docs/runner-protocol-live-evals.md).
+[direct live protocol guide](../packages/paperclip-runner/docs/REFERENCE.md#source-packages-paperclip-runner-docs-runner-protocol-live-evals).
 Live provider runs can spend money; use the existing workflow authorization and
 the user's stated scope when selecting them.
 

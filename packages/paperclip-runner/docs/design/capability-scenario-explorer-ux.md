@@ -5,8 +5,8 @@ Owner: UXDesigner. Implementer: 7F (browser scenario explorer), integrating
 7C mock adapter output and 7E parity output.
 Companion records: [Capability contract](../capability-contract.md),
 `spec/capability/eval-traceability.yaml`, the Capability plan (TASK-16897),
-[Live console interaction map](live-console-interaction-map.md),
-[SDK component decisions](sdk-component-decisions.md).
+[Live console interaction map](REFERENCE.md#source-packages-paperclip-runner-docs-design-live-console-interaction-map),
+[SDK component decisions](REFERENCE.md#source-packages-paperclip-runner-docs-design-sdk-component-decisions).
 (annotated desktop + mobile renders in `.paperclip-local/evidence/capability/`).
 
 This map is the interaction contract for the Capability browser scenario

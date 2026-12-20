@@ -32,7 +32,7 @@ node cli/node_modules/tsx/dist/cli.mjs tests/runner-e2e/controller-replacement-s
 
 It prints a private JSON evidence path. It uses no model and **does not qualify
 active-agent continuity, queued launches, or an A-to-B version upgrade**. See the
-[qualification plan](../../doc/plans/2026-10-22-hot-upgrade-qualification.md) for the
+[qualification plan](../../doc/PLANS-4.md#source-doc-plans-2026-10-22-hot-upgrade-qualification) for the
 separate gates and outstanding work. Hosted qualification still requires a valid
 pinned Daytona image and the existing credential/budget admission.
 
@@ -506,5 +506,5 @@ For a credential-free startup/migration experiment, run
 `controller-replacement-smoke.ts` with the manifest and an explicit disposable
 `PAPERCLIP_TEST_DATABASE_URL`. The driver creates and drops a unique empty
 database; it does not change the supplied database. This smoke qualifies zero
-agent turns. The [qualification record](../../doc/plans/2026-10-22-hot-upgrade-qualification.md)
+agent turns. The [qualification record](../../doc/PLANS-4.md#source-doc-plans-2026-10-22-hot-upgrade-qualification)
 is the acceptance ledger for exact artifacts, attempts, and remaining gates.

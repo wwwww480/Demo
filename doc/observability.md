@@ -166,7 +166,7 @@ for this workload; everything else from
   [browser performance tracing](browser-performance-tracing.md).
 - **Browser product analytics** (PostHog) on Paperclip Cloud needs
   `PAPERCLIP_POSTHOG_PROJECT_TOKEN` and `PAPERCLIP_POSTHOG_BROWSER_ENABLED=1`.
-  See [Cloud browser product analytics](cloud-browser-analytics.md).
+  See [Cloud browser product analytics](OPERATIONS.md#source-doc-cloud-browser-analytics).
 - **Slow native tool calls.** A native tool call that takes at least
   `PAPERCLIP_SLOW_TOOL_MS` (default `1000`; `0` turns it off) writes a
   `slow native tool call` server warning. It never includes tool arguments,

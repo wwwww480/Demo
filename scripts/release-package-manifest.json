@@ -15,53 +15,33 @@
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/cursor-cloud",
-    "name": "@paperclipai/adapter-cursor-cloud",
-    "publishFromCi": true
-  },
-  {
-    "dir": "packages/adapters/cursor-local",
+    "dir": "packages/adapter-compat/cursor-local",
     "name": "@paperclipai/adapter-cursor-local",
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/gemini-local",
+    "dir": "packages/adapter-compat/gemini-local",
     "name": "@paperclipai/adapter-gemini-local",
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/grok-local",
+    "dir": "packages/adapter-compat/grok-local",
     "name": "@paperclipai/adapter-grok-local",
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/hermes",
+    "dir": "packages/adapter-compat/hermes",
     "name": "@paperclipai/hermes-paperclip-adapter",
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/hermes-gateway",
-    "name": "@paperclipai/adapter-hermes-gateway",
-    "publishFromCi": false
-  },
-  {
-    "dir": "packages/adapters/kimi-local",
+    "dir": "packages/adapter-compat/kimi-local",
     "name": "@paperclipai/adapter-kimi-local",
     "publishFromCi": true
   },
   {
-    "dir": "packages/adapters/opencode-local",
+    "dir": "packages/adapter-compat/opencode-local",
     "name": "@paperclipai/adapter-opencode-local",
-    "publishFromCi": true
-  },
-  {
-    "dir": "packages/adapters/pi-local",
-    "name": "@paperclipai/adapter-pi-local",
-    "publishFromCi": true
-  },
-  {
-    "dir": "packages/adapters/openclaw-gateway",
-    "name": "@paperclipai/adapter-openclaw-gateway",
     "publishFromCi": true
   },
   {

@@ -9,7 +9,7 @@ future upload integration and what clean seam it preserves so the deferral stays
 Nothing in Capability contacts a real Paperclip control plane, database, ACPX
 session, or provider credential. The 106-case conformance suite and the browser
 explorer run entirely against the in-process
-[mock ControlPlanePort](capability-mock-control-plane-port.md) and checked-in
+[mock ControlPlanePort](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-mock-control-plane-port) and checked-in
 fixtures. The [forbidden-imports boundary](architecture.md) rejects any import
 that crosses into `server/`, `ui/`, `cli/`, `@paperclipai/db`, or other
 Paperclip workspace internals.
@@ -47,5 +47,5 @@ CTO approval at the Capability checkpoint (`TASK-16908`). Until then:
 ## Related
 
 - [Architecture and dependency boundary](architecture.md)
-- [Mock ControlPlanePort](capability-mock-control-plane-port.md)
+- [Mock ControlPlanePort](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-mock-control-plane-port)
 - [Capability disposition](capability-disposition.md)

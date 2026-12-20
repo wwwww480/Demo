@@ -140,7 +140,7 @@ On 2026-10-01, two initial complete runs on identical source passed **42/42 cell
 without retries. After rebasing and review fixes, a fresh full matrix passed
 **21/21 cells**, again without retries: all seven cases on Mini, Haiku and Sonnet.
 All packaged evidence validated. The results record distinguishes each measured
-source version and subsequent focused regression checks. See the [dated results and retained failure history](../../doc/plans/2026-10-01-public-mcp-paid-eval-results.md)
+source version and subsequent focused regression checks. See the [dated results and retained failure history](../../doc/PLANS.md#source-doc-plans-2026-10-01-public-mcp-paid-eval-results)
 for source hashes, costs, reports and limits.
 
 ## MCP Events follow-up

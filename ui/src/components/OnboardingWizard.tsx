@@ -7,7 +7,6 @@ import { needsClaudeSetupQualification, qualifyClaudeSetup } from "../lib/qualif
 import { blocksAgentCreate, runOnboardingConnectionTest } from "../lib/onboarding-connection-test";
 import { agentComputerAwaitsHire, agentComputerHostsLogin, useAgentComputerLogin } from "../lib/agent-computer-login";
 import { agentHarnessType, agentRunner, ANTIGRAVITY_GENERATED_MODEL_CATALOG, parseManagedAiHarnessChoiceId } from "@paperclipai/shared";
-import { PAPERCLIP_RUNNER_ACPX_PROFILES } from "@paperclipai/adapter-utils";
 import { adaptersApi, type AdapterInfo } from "../api/adapters";
 import { healthApi } from "@/api/health";
 import { authApi } from "@/api/auth";
@@ -1210,18 +1209,9 @@ function OnboardingWizardInner({
       !adapter.disabled &&
       adapter.supportedRunners?.length !== 0,
   );
-  const antigravityQualified = PAPERCLIP_RUNNER_ACPX_PROFILES.some(
-    (profile) => profile.value === "antigravity" && profile.qualified,
-  );
   const antigravityCandidate = nativeRunnerAdapter?.candidateHarnesses?.find(
     (candidate) => candidate.agent === "antigravity",
   );
-  const antigravityAvailable =
-    (!cloudInstance || harnessPolicy.isCloudRunnerProviderAllowed("antigravity")) &&
-    Boolean(nativeRunnerAdapter) &&
-    (!nativeRunnerAdapter?.supportedAdapters || nativeRunnerAdapter.supportedAdapters.includes("antigravity_runtime")) &&
-    (antigravityQualified || Boolean(antigravityCandidate));
-
   const recommendedAdapters = useMemo(() => {
     const listed = listUIAdapters()
       .filter((a) =>
@@ -1230,11 +1220,8 @@ function OnboardingWizardInner({
         isVisualAdapterChoice(a.type)
       )
       .map((a) => ({ ...getAdapterDisplay(a.type), type: a.type }));
-    if (antigravityAvailable) {
-      listed.push({ ...getAdapterDisplay("antigravity_runtime"), type: "antigravity_runtime" });
-    }
     return listed;
-  }, [disabledTypes, antigravityAvailable]);
+  }, [disabledTypes]);
   const offeredSourceTypes = useMemo(() => new Set(recommendedAdapters.map((a) => a.type)), [recommendedAdapters]);
   const availableManagedBaseHarnesses = useMemo(() => {
     const listedAdapters = runnerDiscovery.data ?? allAdapters;

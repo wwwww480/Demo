@@ -417,7 +417,7 @@ pnpm secrets:migrate-inline-env --apply # apply migration
 For mode definitions and intended CLI behavior, see `doc/DEPLOYMENT-MODES.md`.
 
 For sandbox file synchronization, lock ownership, and the required upgrade
-procedure from directory locks, see [Workspace restore locks](workspace-restore-locks.md).
+procedure from directory locks, see [Workspace restore locks](AGENTS-AND-RUNS-2.md#source-doc-workspace-restore-locks).
 
 Current implementation status:
 
@@ -467,7 +467,7 @@ After `worktree init`, both the server and the CLI auto-load the repo-local `.pa
 
 `pnpm dev` fails fast in a linked git worktree when `.paperclip/.env` is missing, instead of silently booting against the default instance/port. If that happens, run `paperclipai worktree init` in the worktree first.
 
-See [the worktree reference](worktrees.md) for deferred seeding, reseeding,
+See [the worktree reference](WORKFLOWS-2.md#source-doc-worktrees) for deferred seeding, reseeding,
 repair, and every `paperclipai worktree` option.
 
 ## Test Commands
@@ -747,20 +747,20 @@ tests are the source of truth.
 
 | Area | Doc |
 | --- | --- |
-| Schema, migrations, DB clients | [DATABASE.md](DATABASE.md), [database-backups.md](database-backups.md) |
-| CI routing, trusted PR workflow, lockfiles, typecheck lane | [ci-workflows.md](ci-workflows.md) |
+| Schema, migrations, DB clients | [DATABASE.md](DATABASE.md), [database-backups.md](OPERATIONS.md#source-doc-database-backups) |
+| CI routing, trusted PR workflow, lockfiles, typecheck lane | [ci-workflows.md](OPERATIONS.md#source-doc-ci-workflows) |
 | Test tooling internals, typecheck memory, benchmarks, smoke tests | [test-infrastructure.md](test-infrastructure.md) |
-| Worktree commands and seeding | [worktrees.md](worktrees.md) |
+| Worktree commands and seeding | [worktrees.md](WORKFLOWS-2.md#source-doc-worktrees) |
 | Restarts and deploys | [hot-restart-deploys.md](hot-restart-deploys.md) |
-| Heartbeat service and background workers | [heartbeat-internals.md](heartbeat-internals.md) |
-| Paperclip Runner | [RUNNER-INTEGRATION-PLAYBOOK.md](RUNNER-INTEGRATION-PLAYBOOK.md), [runner-internals.md](runner-internals.md) |
-| Workspace directories, repositories, caches | [workspace-repositories.md](workspace-repositories.md) |
+| Heartbeat service and background workers | [heartbeat-internals.md](AGENTS-AND-RUNS.md#source-doc-heartbeat-internals) |
+| Paperclip Runner | [RUNNER-INTEGRATION-PLAYBOOK.md](AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook), [runner-internals.md](runner-internals.md) |
+| Workspace directories, repositories, caches | [workspace-repositories.md](AGENTS-AND-RUNS-2.md#source-doc-workspace-repositories) |
 | Managed-cloud and remote workspace storage | [workspace-storage.md](workspace-storage.md) |
-| Skills and teams catalogs | [skills-and-teams-catalog.md](skills-and-teams-catalog.md) |
-| Board UI internals, saved read cache | [ui-internals.md](ui-internals.md) |
+| Skills and teams catalogs | [skills-and-teams-catalog.md](WORKFLOWS.md#source-doc-skills-and-teams-catalog) |
+| Board UI internals, saved read cache | [ui-internals.md](WORKFLOWS.md#source-doc-ui-internals) |
 | Storybook publishing | [STORYBOOK-DEPLOYMENT.md](STORYBOOK-DEPLOYMENT.md) |
-| Slack chat in local dev, connector diagnostics | [chat-connector-development.md](chat-connector-development.md) |
+| Slack chat in local dev, connector diagnostics | [chat-connector-development.md](INTEGRATIONS.md#source-doc-chat-connector-development) |
 | Environment switches and Cloud startup configuration | [instance-configuration.md](instance-configuration.md) |
-| Small integration API contracts | [integration-api-notes.md](integration-api-notes.md) |
-| Private tasks and projects | [ISSUE-PRIVACY.md](ISSUE-PRIVACY.md) |
-| Agent deliverables | [AGENT-ARTIFACTS.md](AGENT-ARTIFACTS.md) |
+| Small integration API contracts | [integration-api-notes.md](INTEGRATIONS.md#source-doc-integration-api-notes) |
+| Private tasks and projects | [ISSUE-PRIVACY.md](WORKFLOWS.md#source-doc-issue-privacy) |
+| Agent deliverables | [AGENT-ARTIFACTS.md](AGENTS-AND-RUNS.md#source-doc-agent-artifacts) |

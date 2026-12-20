@@ -233,7 +233,7 @@ them and holds one lockfile. Its install replaces any standalone `node_modules` 
 those providers. After you change a provider's `package.json`, do not refresh or
 commit that lockfile. `typecheck:test-programs` resolves a stale lockfile in place
 for the run, and the lockfile refresh workflow commits the new one after merge (see
-[Dependency Lockfile Policy](ci-workflows.md#dependency-lockfile-policy)).
+[Dependency Lockfile Policy](OPERATIONS.md#source-doc-ci-workflows--dependency-lockfile-policy)).
 
 Do not add a lockfile inside a provider.
 `scripts/build-standalone-public-packages.mjs` uses a frozen install when one
@@ -321,7 +321,7 @@ that stage copies `dist` and the stamp out of the `runner-artifacts` stage
 ## Task search evaluation
 
 The task search relevance rubric and regression corpus are documented in
-[SEARCH.md](SEARCH.md). Run the real PostgreSQL relevance suite with:
+[SEARCH.md](WORKFLOWS.md#source-doc-search). Run the real PostgreSQL relevance suite with:
 
 ```sh
 pnpm exec vitest run server/src/__tests__/task-search-quality.test.ts

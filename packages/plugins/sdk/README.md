@@ -1464,7 +1464,7 @@ navigation inside the company shell and unmounts on account or company changes,
 sign-out, and onboarding. Slots that declare `mountScope: "session"` mount once
 at the signed-in app root across routes (including onboarding and company
 switches) and unmount only on account change or sign-out. Plugins own panel
-accessibility and request cleanup. See [the distribution and lifecycle contract](../../../doc/plugins/DISTRIBUTION-PLUGINS.md).
+accessibility and request cleanup. See [the distribution and lifecycle contract](../../../doc/plugins/REFERENCE.md#source-doc-plugins-distribution-plugins).
 
 ## Project storage and task workspaces
 
@@ -1623,7 +1623,7 @@ and removal with existing consent; provisioning remains blocked.
 The return value is transient raw credential material with the Connector's
 existing permissions. This capability is for trusted execution infrastructure,
 not agent-facing tools or UI. Never expose or persist it. See
-[GitHub identity](../../../doc/execution-github-identity.md#project-authorization-for-background-repository-work).
+[GitHub identity](../../../doc/AGENTS-AND-RUNS.md#source-doc-execution-github-identity--project-authorization-for-background-repository-work).
 
 ## Supported adapters
 

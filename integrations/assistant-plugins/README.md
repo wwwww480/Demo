@@ -24,7 +24,7 @@ portable `plugin.json` / `mcp.json` plus a Codex compatibility manifest. Claude
 output has `.claude-plugin/plugin.json` and `.mcp.json`. The MCP endpoint is the
 same for both. No lifecycle hook, embedded UI or client-side executor is needed.
 
-See [server setup and release gates](../../doc/public-mcp.md). Configure the
+See [server setup and release gates](../../doc/INTEGRATIONS.md#source-doc-public-mcp). Configure the
 client to request `paperclip:read paperclip:write offline_access` for delegation
 and refresh, or just `paperclip:read` for a read-only connection. The person may
 decline write access during consent. Use each client's normal OAuth connection

@@ -565,8 +565,8 @@ Use the existing report publisher and retained artifact boundary. The suite
 definition digest includes its prompts, flow, graders, fixture setup and browser
 submission code. Compare frozen sources under identical fixture/model/budget
 controls before using it to qualify a production instruction change. See
-[the connection audit](../../doc/plans/2026-10-06-native-connection-guidance.md) and
-[the preserved baseline failures and repair](../../doc/plans/2026-10-07-native-connection-baseline-repair.md).
+[the connection audit](../../doc/PLANS-3.md#source-doc-plans-2026-10-06-native-connection-guidance) and
+[the preserved baseline failures and repair](../../doc/PLANS-3.md#source-doc-plans-2026-10-07-native-connection-baseline-repair).
 
 ## Native procedure guidance comparison (explicit only)
 
@@ -971,7 +971,7 @@ conversation with its remembered context. The company, credential, and native
 agent are fixture-provisioned. This qualifies the experimental-settings path,
 not native first-run onboarding: the current production wizard offers legacy
 adapters. Native API tools are enabled by default, subject to the
-[operator controls](../../doc/runner-api-tools.md#default-availability-and-operator-controls).
+[operator controls](../../doc/AGENTS-AND-RUNS-2.md#source-doc-runner-api-tools--default-availability-and-operator-controls).
 
 `followup-while-running` and `revise-while-running` send a second browser message
 while the provider runs a bounded command waiting for a fixture brief file.
@@ -994,9 +994,9 @@ pnpm test:e2e:runner -- --id agent-chat-hardening.runner-codex.local.stop-startu
 
 The independent, explicit-only `native-completion` suite qualifies native finish/block descriptions on unchanged master defaults. It preserves the original assigned-skill document journey and pairs it with whole-task blocking across three native profiles, with enforced single attempts. See [NATIVE-COMPLETION.md](NATIVE-COMPLETION.md) for admission, provenance and limits.
 
-The separate, explicit-only `native-instruction-consolidation` suite reuses those original tasks and strict graders to compare completion constraints on the production defaults at `2a8a99e4a5f69aa803b3f10b982f583e75a87042`. It declares six local cells: document completion and whole-task blocking on native Codex, ACPX Claude, and OpenCode. Each cell allows one attempt and applies a 1,000-cent company and agent budget hard stop. Its source gate rejects dirty, mixed, unknown, or unrelated source changes before credentials load. A provider-free fixture captures the complete Paperclip instruction/tool/message projection at the scripted runnerd RPC boundary on start, full-task resume and compact user-follow-up continuation for native input v4 and v5. That capture measures bytes; it does not measure vendor-owned prompts, tokens, billing, or model behavior. See the [comparison plan](../../doc/plans/2026-10-03-native-completion-consolidation.md) for exact scope and live qualification limits. Existing `native-completion` results do not qualify this new reduction.
+The separate, explicit-only `native-instruction-consolidation` suite reuses those original tasks and strict graders to compare completion constraints on the production defaults at `2a8a99e4a5f69aa803b3f10b982f583e75a87042`. It declares six local cells: document completion and whole-task blocking on native Codex, ACPX Claude, and OpenCode. Each cell allows one attempt and applies a 1,000-cent company and agent budget hard stop. Its source gate rejects dirty, mixed, unknown, or unrelated source changes before credentials load. A provider-free fixture captures the complete Paperclip instruction/tool/message projection at the scripted runnerd RPC boundary on start, full-task resume and compact user-follow-up continuation for native input v4 and v5. That capture measures bytes; it does not measure vendor-owned prompts, tokens, billing, or model behavior. See the [comparison plan](../../doc/PLANS-3.md#source-doc-plans-2026-10-03-native-completion-consolidation) for exact scope and live qualification limits. Existing `native-completion` results do not qualify this new reduction.
 
-The corrected source variants add explicit blocker explanations and canonical document citations. Accepted feedback repeats links only for this run's current saved revisions, and Markdown navigation preserves document anchors after issue details load. Observation v3 independently requires the persisted provider final to explain missing release/deployment access and, for completion, link this task's one revisioned document on the same origin. A correct structured blocker, an unblock action alone, or an unbound/foreign document URL cannot pass. These stricter checks and browser navigation apply only to the manual instruction comparison; the existing `native-completion` suite keeps v2 checks. Task prompts and the durable-output oracle remain unchanged. Admission now requires eighteen shared runnerd RPC captures and six direct OpenCode HTTP captures using a local fake server, all provider-free. Replay of retained v2 evidence is a separate diagnostic, never a replacement for its original verdict. See the [answer correction](../../doc/plans/2026-10-04-native-completion-answer-fix.md).
+The corrected source variants add explicit blocker explanations and canonical document citations. Accepted feedback repeats links only for this run's current saved revisions, and Markdown navigation preserves document anchors after issue details load. Observation v3 independently requires the persisted provider final to explain missing release/deployment access and, for completion, link this task's one revisioned document on the same origin. A correct structured blocker, an unblock action alone, or an unbound/foreign document URL cannot pass. These stricter checks and browser navigation apply only to the manual instruction comparison; the existing `native-completion` suite keeps v2 checks. Task prompts and the durable-output oracle remain unchanged. Admission now requires eighteen shared runnerd RPC captures and six direct OpenCode HTTP captures using a local fake server, all provider-free. Replay of retained v2 evidence is a separate diagnostic, never a replacement for its original verdict. See the [answer correction](../../doc/PLANS-3.md#source-doc-plans-2026-10-04-native-completion-answer-fix).
 
 `context-integrity` is an explicit-only local suite with two bounded cases across
 ten listed legacy/native profiles (20 cells). Six cells are pending-prerequisite
@@ -1354,7 +1354,7 @@ and all pending question identities must survive to the final snapshot; every
 question must be answered exactly once in the retained interaction list.
 Checkpoint activity records support inspection of successful persisted mutations.
 They do not count failed API/tool attempts or establish a general no-duplicate-write
-guarantee. See the [waiting/resume ownership audit](../../doc/plans/2026-10-08-wait-resume-ownership.md)
+guarantee. See the [waiting/resume ownership audit](../../doc/PLANS-3.md#source-doc-plans-2026-10-08-wait-resume-ownership)
 for boundaries and remaining instruction decisions. Historical results keep their
 original grades when these assertions change.
 
@@ -1609,7 +1609,7 @@ JSON secret or an API key from the harness. See [FIXTURES.md](FIXTURES.md) and
 [SECURITY.md](SECURITY.md) for staging, cleanup, and redaction requirements.
 Missing subscription coverage remains a qualification blocker;
 an API-key pass must not be reported as subscription evidence. See
-[`doc/grok-native-runner.md`](../../doc/grok-native-runner.md) for installation,
+[`doc/grok-native-runner.md`](../../doc/PROVIDER-REFERENCE.md#source-doc-grok-native-runner) for installation,
 credential boundaries and repetition requirements.
 
 Grok accounting uses the complete prompt ledger bound to the matching ACP
@@ -1681,7 +1681,7 @@ the suite definition does not change. Daytona lifecycle cases use per-turn
 leases; the other Daytona cases use the warm environment.
 
 Each case maps to one row of the
-[playbook section 13 acceptance matrix](../../doc/RUNNER-INTEGRATION-PLAYBOOK.md#13-run-the-product-acceptance-matrix):
+[playbook section 13 acceptance matrix](../../doc/AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook--13-run-the-product-acceptance-matrix):
 
 | Case | Fixture reused | Acceptance row |
 | --- | --- | --- |
@@ -1733,7 +1733,7 @@ the experimental flag, `paperclipai runtime setup antigravity-cli` and the
 Antigravity CLI's own Google sign-in on the computer. It is explicit-only,
 never part of `--all` or CI matrix jobs, and has no automated executor yet: the
 launcher refuses its cells and points at the attended
-[live recipe](../../doc/plans/2026-11-22-antigravity-qualification.md#swarm-live-proof).
+[live recipe](../../doc/PLANS-6.md#source-doc-plans-2026-11-22-antigravity-qualification).
 Deterministic coverage lives in the Runner's fake-CLI tests
 (`packages/paperclip-runner/test-fixtures/antigravity-cli/fake-agy-acp.mjs`).
 

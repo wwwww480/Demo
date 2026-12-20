@@ -105,7 +105,7 @@ Terminate are in the actions menu. On Identity, **Advanced management** →
 entry file already exist; otherwise the server refuses and the panel shows why.
 
 Open **Advanced** at `/agents/:agentId/advanced` for the compact agent
-[YAML configuration](../../doc/agent-configuration-yaml.md). Edit a name, budget,
+[YAML configuration](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-configuration-yaml). Edit a name, budget,
 runtime setting, and adapter key; save, reload, and check the ordinary settings
 and Agent history. Try malformed YAML, an unknown field, omitted settings, a removed adapter key,
 and a concurrent settings edit. Errors must retain the draft; stale saves return

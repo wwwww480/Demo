@@ -106,7 +106,7 @@ named Cloud environment. Save/reopen and Test must retain those choices. Test
 requires a reachable HTTPS callback origin and checks account/model access without
 starting a paid prompt. Cursor owns native shell permissions and does not
 independently acknowledge the effective model. Use the
-[qualification ledger](../../doc/plans/2026-10-28-cursor-cloud-native-runner.md)
+[qualification ledger](../../doc/PLANS-5.md#source-doc-plans-2026-10-28-cursor-cloud-native-runner)
 to distinguish local controls from live task, continuation, Stop and artifact proof.
 
 Claude native setup uses the existing Anthropic API-key or subscription connection
@@ -265,7 +265,7 @@ revised-source live onboarding and follow-up proof.
   `/company/settings/connections` configures decision/fast-response models,
   not the general model-account library.
 
-- Structured run events stay in the instance database. Optional stdout/stderr and raw trace payload storage can use S3; see [run evidence storage](../../doc/run-evidence-storage.md). Both are separate from first-party Telemetry and operator OpenTelemetry export.
+- Structured run events stay in the instance database. Optional stdout/stderr and raw trace payload storage can use S3; see [run evidence storage](../../doc/AGENTS-AND-RUNS-2.md#source-doc-run-evidence-storage). Both are separate from first-party Telemetry and operator OpenTelemetry export.
 - Authentication/model discovery does not establish tool, image, steering, or resumption capability parity.
 - Use [recovery](./recovery.md) for interrupted runs and [execution environments](./execution-environments.md) for local/SSH/sandbox differences.
 
@@ -309,4 +309,4 @@ ordinary New Agent draft → model/secret → Test → save/reopen → task jour
 through ordinary released selection. Native filesystem/shell tools are denied in read-only
 Kimi work; scoped Paperclip tools retain control-plane authorization. This recipe
 is a test path, not a statement that live acceptance passed. Current evidence:
-[Kimi release ledger](../../doc/plans/2026-10-28-kimi-code-runner-integration.md).
+[Kimi release ledger](../../doc/PLANS-5.md#source-doc-plans-2026-10-28-kimi-code-runner-integration).

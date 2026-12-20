@@ -114,7 +114,7 @@ Open `/search` or the navigation search entry.
 ### `toasts`
 
 Keep a company page open while another person or agent updates a task.
-See [toast semantics](../../doc/TOASTS.md) for eligibility and suppression rules.
+See [toast semantics](../../doc/WORKFLOWS.md#source-doc-toasts) for eligibility and suppression rules.
 
 ## Driving it with Playwright and the Paperclip CLI
 

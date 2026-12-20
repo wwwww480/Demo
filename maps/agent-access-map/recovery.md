@@ -123,7 +123,7 @@ only for the exact current system recovery generation. The chat owner resumes
 that same deferred receipt through normal admission after containment. The
 board intent and external principal remain separate authorities; current task,
 connection, pause and budget gates still apply. See the
-[durable contract](../../doc/task-recovery.md). Agent Chat also requires its
+[durable contract](../../doc/AGENTS-AND-RUNS-2.md#source-doc-task-recovery). Agent Chat also requires its
 current conversation owner and feature enablement at admission and locked
 dispatch; generic board mutation permission does not replace chat ownership.
 Local PostgreSQL and assembled
@@ -138,7 +138,7 @@ and the runner's existing authenticated PRP connection. It adds no agent-facing
 mutation API. Controller generations and expiring execution leases fence writes;
 the runner retains its admitted artifact and active turn. Saved tool receipts
 can restore responses, safe reads recheck current authority, and uncertain
-mutations remain pending. The [remote continuity recipe](../../doc/testing-native-remote-continuity.md#replacing-the-main-server)
+mutations remain pending. The [remote continuity recipe](../../doc/OPERATIONS.md#source-doc-testing-native-remote-continuity--replacing-the-main-server)
 separates real-process/scripted-provider evidence from hosted Daytona qualification.
 
 Pending run-only Stop cleanup uses the server's exact audited intent and unfinished

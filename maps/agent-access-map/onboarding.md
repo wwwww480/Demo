@@ -195,7 +195,7 @@ The company wizard opens the owner's standing chat without an execution task or
 project. Its board client requests a live welcome only once the thread is
 visible. Agents use the existing chat interactions to propose work; acceptance
 creates standalone tasks, and explicit task requests permit direct creation.
-See [chat-first onboarding](../../doc/onboarding-chat.md). The new board routes
+See [chat-first onboarding](../../doc/WORKFLOWS.md#source-doc-onboarding-chat). The new board routes
 do not grant agents authority to start another person's onboarding conversation.
 
 For historical task-based onboarding, an authenticated run bound to an onboarding first task must

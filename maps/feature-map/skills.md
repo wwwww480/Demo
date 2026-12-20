@@ -97,7 +97,7 @@ cannot remove a snapshot before the run stores its pins.
 - Studio interaction coverage is in [questions and approvals](./questions-and-approvals.md); a passing mock is not a live harness test.
 - Old version disk caches may expire; saved versions remain available. Verify a pinned
   version is restored through normal execution with upstream unavailable. Current
-  and in-use versions stay materialized. See [cleanup controls](../../doc/recoverable-disk-cleanup.md)
+  and in-use versions stay materialized. See [cleanup controls](../../doc/WORKFLOWS.md#source-doc-recoverable-disk-cleanup)
   and the [database-backed cache tests](../../server/src/__tests__/skill-version-cache.test.ts).
 
 ### Project repository source behavior
@@ -151,5 +151,5 @@ Main library/Studio/source/policy and CLI team-install paths are mapped. Full so
 
 Installed skill updates and assignments can drive opt-in plugin runtime
 synchronization. Version pins remain effective. See
-[contract](../../doc/plugins/AGENT_RUNTIME_SYNC.md#skills) and
+[contract](../../doc/plugins/REFERENCE.md#source-doc-plugins-agent-runtime-sync--skills) and
 [database coverage](../../server/src/__tests__/agent-runtime-skills.test.ts).

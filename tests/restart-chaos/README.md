@@ -1,6 +1,6 @@
 # Restart chaos harness (Phase 1 MVP)
 
-Plan: [`doc/plans/2026-11-06-control-plane-restart-chaos.md`](../../doc/plans/2026-11-06-control-plane-restart-chaos.md).
+Plan: [`doc/plans/2026-11-06-control-plane-restart-chaos.md`](../../doc/PLANS-5.md#source-doc-plans-2026-11-06-control-plane-restart-chaos).
 
 A script, not an LLM. It starts an isolated Paperclip control plane (temporary
 `PAPERCLIP_HOME`, wrapper-owned embedded Postgres, its own port), seeds a
@@ -553,7 +553,7 @@ part of U3 is checked only in waves run with this harness.
 
 ## Crash-point suite (`scripts/crash-points.mjs`)
 
-Plan: [durable ownership, "Testing: enumerate crash points"](../../doc/plans/2026-11-07-durable-ownership-and-reconciliation.md).
+Plan: [durable ownership, "Testing: enumerate crash points"](../../doc/PLANS-5.md#source-doc-plans-2026-11-07-durable-ownership-and-reconciliation).
 Random waves find a 20 ms–1 s window between two durable writes by luck. The
 crash-point suite kills the control plane at each named window on purpose.
 

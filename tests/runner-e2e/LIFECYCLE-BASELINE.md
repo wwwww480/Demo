@@ -142,4 +142,4 @@ pnpm test:e2e:runner -- --list --suite lifecycle-baseline --case lifecycle-work-
 ```
 
 The historical 40- and 42-cell campaigns remain unchanged. Current verification
-is tracked in [the work-mode plan](../../doc/plans/2026-09-22-explicit-work-mode-authority.md).
+is tracked in [the work-mode plan](../../doc/PLANS.md#source-doc-plans-2026-09-22-explicit-work-mode-authority).

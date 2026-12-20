@@ -1030,7 +1030,7 @@ Hermes gateway uses the generic invite/join commands above rather than
 `invite onboarding:text`, submit a join request with
 `adapterType: "hermes_gateway"` and `agentDefaultsPayload.apiBaseUrl` /
 `agentDefaultsPayload.apiKey`, then approve and claim the key with the `join`
-commands. See [HERMES_GATEWAY_ONBOARDING.md](./HERMES_GATEWAY_ONBOARDING.md).
+commands. See [HERMES_GATEWAY_ONBOARDING.md](PROVIDER-REFERENCE.md#source-doc-hermes-gateway-onboarding).
 
 ## Adapter, Asset, And Skill Commands
 
@@ -1245,7 +1245,7 @@ rows cannot establish key ownership or a revocation audit destination.
 
 The `paperclipai` package exposes `pc` as a short binary alias alongside `paperclipai`. Both `pc <command>` and `npx paperclipai <command>` run the same CLI directly and pass arguments as inert `argv` values. Never run content-bearing headless commands through `pnpm paperclipai` (see [Security: safe invocation for content-bearing arguments](#security-safe-invocation-for-content-bearing-arguments)).
 
-See [CHANNELS-AND-QUEUES.md](./CHANNELS-AND-QUEUES.md) for the underlying domain model and [HEADLESS-TUTORIALS.md](./HEADLESS-TUTORIALS.md) for end-to-end walkthroughs.
+See [CHANNELS-AND-QUEUES.md](./CHANNELS-AND-QUEUES.md) for the underlying domain model and [HEADLESS-TUTORIALS.md](WORKFLOWS.md#source-doc-headless-tutorials) for end-to-end walkthroughs.
 
 ### Instant Local Startup (`up`)
 

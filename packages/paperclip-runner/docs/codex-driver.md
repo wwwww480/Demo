@@ -195,7 +195,7 @@ and an unrelated host secret, requiring reads and writes to be denied while
 workspace output and app-server authentication still succeed. It gates output
 reads on an accepted `done` result and reports missing files by name rather
 than surfacing a raw filesystem `ENOENT`. See the
-[Codex tutorial](tutorials/codex.md).
+[Codex tutorial](tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-codex).
 
 This phase changes no browser surface, so no new browser screenshot applies.
 The canonical events are proved through the existing reducer/replay path and

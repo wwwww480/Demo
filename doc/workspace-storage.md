@@ -336,7 +336,7 @@ persisted task binding, including an isolated workspace or operator branch.
 Reservation checks current task/run access and all retained workspace sources.
 The original `sourceIssueId` remains provenance; it does not prevent authorized
 bound tasks from continuing saved work. Explicitly selected roots follow the
-same binding contract and the [filesystem access boundary](workspace-repositories.md#filesystem-access-boundary-2026-10-20). Task-assignment
+same binding contract and the [filesystem access boundary](AGENTS-AND-RUNS-2.md#source-doc-workspace-repositories--filesystem-access-boundary-2026-10-20). Task-assignment
 grants are not filesystem permissions. The single-writer fence still applies.
 If reservation finds a current running writer, the bound task uses the existing
 workspace wait and scheduled retry path, including for isolated workspaces and
@@ -358,7 +358,7 @@ handoff are separately qualified. See the
 New logs and opted-in provider traces automatically use the instance's existing
 S3 storage configuration, bucket, credentials and prefix, under `run-logs/` and
 `provider-traces/`. No extra storage switches are needed. Local-disk instances
-remain local. See [run evidence storage](run-evidence-storage.md) for required provider
+remain local. See [run evidence storage](AGENTS-AND-RUNS-2.md#source-doc-run-evidence-storage) for required provider
 capabilities, stable keys, operating limits, automatic history migration and qualification.
 Do not remove a web volume until its complete retained evidence inventory and
 the independent disposable-server requirements are satisfied.
@@ -376,7 +376,7 @@ When the task source's project uses plugin storage that the selected
 environment cannot serve, the refusal names that storage and environment and
 ends the run `configuration_incomplete` (reason
 `project_storage_environment_incompatible`). See
-[project-environment-compatibility.md](project-environment-compatibility.md).
+[project-environment-compatibility.md](WORKFLOWS.md#source-doc-project-environment-compatibility).
 
 A workspace already saved in remote storage stays there. Only a Paperclip
 Runner agent in a sandbox environment, or a supported agent in an SSH

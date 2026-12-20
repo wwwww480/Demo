@@ -168,7 +168,7 @@ A fix is verified across its affected surfaces only when each has evidence or
 an explicit reason it does not apply. Shared code alone does not prove parity.
 Keep product regressions visible; do not change the recipe to bless a failure.
 For Paperclip-assigned work, attach evidence through the
-[artifact workflow](../../doc/AGENT-ARTIFACTS.md).
+[artifact workflow](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-artifacts).
 
 ## Inventory and remaining depth
 

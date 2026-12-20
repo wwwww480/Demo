@@ -83,16 +83,12 @@ COPY packages/tailscale-https-broker/package.json packages/tailscale-https-broke
 COPY packages/teams-catalog/package.json packages/teams-catalog/
 COPY packages/adapters/claude-local/package.json packages/adapters/claude-local/
 COPY packages/adapters/codex-local/package.json packages/adapters/codex-local/
-COPY packages/adapters/cursor-cloud/package.json packages/adapters/cursor-cloud/
-COPY packages/adapters/cursor-local/package.json packages/adapters/cursor-local/
-COPY packages/adapters/gemini-local/package.json packages/adapters/gemini-local/
-COPY packages/adapters/grok-local/package.json packages/adapters/grok-local/
-COPY packages/adapters/kimi-local/package.json packages/adapters/kimi-local/
-COPY packages/adapters/hermes/package.json packages/adapters/hermes/
-COPY packages/adapters/hermes-gateway/package.json packages/adapters/hermes-gateway/
-COPY packages/adapters/openclaw-gateway/package.json packages/adapters/openclaw-gateway/
-COPY packages/adapters/opencode-local/package.json packages/adapters/opencode-local/
-COPY packages/adapters/pi-local/package.json packages/adapters/pi-local/
+COPY packages/adapter-compat/cursor-local/package.json packages/adapter-compat/cursor-local/
+COPY packages/adapter-compat/gemini-local/package.json packages/adapter-compat/gemini-local/
+COPY packages/adapter-compat/grok-local/package.json packages/adapter-compat/grok-local/
+COPY packages/adapter-compat/kimi-local/package.json packages/adapter-compat/kimi-local/
+COPY packages/adapter-compat/hermes/package.json packages/adapter-compat/hermes/
+COPY packages/adapter-compat/opencode-local/package.json packages/adapter-compat/opencode-local/
 COPY packages/plugins/sdk/package.json packages/plugins/sdk/
 COPY --parents packages/plugins/sandbox-providers/./*/package.json packages/plugins/sandbox-providers/
 COPY packages/plugins/paperclip-plugin-fake-sandbox/package.json packages/plugins/paperclip-plugin-fake-sandbox/
@@ -450,10 +446,10 @@ ARG CLI_TOOLS_CACHE_EPOCH=""
 WORKDIR /app
 # Tool and OS layer BEFORE the app copy: it references nothing from /app, and
 # the app copy changes on every commit — ordered the other way around, this
-# (the single most expensive layer: four CLI toolchains + apt, per arch) can
+# (the CLI toolchains and apt packages for each architecture) can
 # never hit the layer cache and rebuilds on every build.
 RUN echo "cli-tools-epoch: ${CLI_TOOLS_CACHE_EPOCH}" \
-  && npm install --global --omit=dev @anthropic-ai/claude-code@latest @openai/codex@latest opencode-ai @google/gemini-cli@latest @moonshot-ai/kimi-code@latest \
+  && npm install --global --omit=dev @anthropic-ai/claude-code@latest @openai/codex@latest \
   && apt-get update \
   && apt-get upgrade -y --no-install-recommends \
   && apt-get install -y --no-install-recommends openssh-client jq \

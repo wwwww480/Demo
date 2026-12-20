@@ -2,8 +2,8 @@
 
 To add a harness/provider to native Runner, start with
 [create-runner-adapter](../../.agents/skills/create-runner-adapter/SKILL.md), the
-[Runner integration playbook](../../doc/RUNNER-INTEGRATION-PLAYBOOK.md), and
-[acceptance/evidence templates](../../doc/runner-integration-templates.md).
+[Runner integration playbook](../../doc/AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook), and
+[acceptance/evidence templates](../../doc/AGENTS-AND-RUNS-2.md#source-doc-runner-integration-templates).
 They cover the new Runner integration path; legacy adapters are preserved as a
 compatibility boundary.
 
@@ -49,7 +49,7 @@ interface. This refactor does not add Launcher APIs or change harness capabiliti
 An execution owner can supply `prepareLaunch`, a Runner artifact identity, and
 process and connection hooks. Core supplies the launch requirements. The owner
 returns a provider descriptor bound to those requirements. Core checks the policy
-and assigned resources. See [Runner launch preparation](../../doc/runner-launch-preparation.md)
+and assigned resources. See [Runner launch preparation](../../doc/AGENTS-AND-RUNS-2.md#source-doc-runner-launch-preparation)
 for the contract and recovery record.
 
 Connection continuations inspect the harness descriptor's optional
@@ -225,7 +225,7 @@ model ID. Agent is the default; Plan and Ask are explicit modes. Paperclip seman
 questions are supported. Native AskQuestion and authoritative per-run dollar usage
 are unavailable. Accepting a native plan ends the planning run successfully while
 the task waits for the next instruction. See the
-[Cursor release report](../../doc/plans/2026-10-03-cursor-production-readiness.md).
+[Cursor release report](../../doc/PLANS-3.md#source-doc-plans-2026-10-03-cursor-production-readiness).
 
 Cursor Cloud is a separate experimental native provider (`cursor_cloud`, driver
 `cursor_cloud_api`). In Cursor Cloud agent setup, select **Paperclip Runner** under
@@ -304,7 +304,7 @@ session changes and seeds existing retained usage. Exact existing-file recovery
 still verifies current provider bytes without another body/temp allocation at
 capacity. An uncertain ledger, retained pending reservation or ownership lock
 blocks new imports rather than resetting the budget. See the
-[local qualification record](../../doc/plans/2026-10-28-cursor-cloud-native-runner.md)
+[local qualification record](../../doc/PLANS-5.md#source-doc-plans-2026-10-28-cursor-cloud-native-runner)
 for runnable acceptance cells and the remaining live qualification gates.
 
 Google Antigravity is a **qualified** (profile revision `2`, `recovery:
@@ -330,8 +330,8 @@ candidate grant is accepted or needed, candidate-era v1 saved state is refused
 as `provider_state_incompatible`, and paid-key qualification suites remain
 deferred/NOT RUN in the ledger. Google Workspace OAuth does not substitute for
 a runtime credential. See the
-[current qualification plan](../../doc/plans/2026-11-22-antigravity-qualification.md)
-and the [October integration record](../../doc/plans/2026-10-28-antigravity-integration.md).
+[current qualification plan](../../doc/PLANS-6.md#source-doc-plans-2026-11-22-antigravity-qualification)
+and the [October integration record](../../doc/PLANS-4.md#source-doc-plans-2026-10-28-antigravity-integration).
 
 ### Antigravity CLI route (experimental)
 
@@ -851,7 +851,7 @@ consistent HTML matrix and read-only attempt drill-down pages.
 
 The hosted full-campaign workflow, parallel matrix, credential boundaries,
 canonical report merge, and versioned S3 index are documented in
-[`docs/runner-protocol-live-evals.md`](docs/runner-protocol-live-evals.md).
+[`docs/runner-protocol-live-evals.md`](docs/REFERENCE.md#source-packages-paperclip-runner-docs-runner-protocol-live-evals).
 
 This direct protocol qualification is separate from the stress-derived Runner
 workflow schedule below and from the full-stack browser model E2E suite.
@@ -989,27 +989,27 @@ recorded lab unless `--force` is also supplied.
 - [Architecture and dependency boundary](docs/architecture.md)
 - [ADR 0001: runner and testing package boundaries](docs/adr/0001-runner-testing-eval-package-boundaries.md)
 - [Tutorial index](docs/index.md)
-- [Conformance hand-run tutorial](docs/tutorials/conformance-standalone-tracer.md)
-- [Replay hand-run tutorial](docs/tutorials/replay.md)
-- [Local runner hand-run tutorial](docs/tutorials/local-runner.md)
-- [Local protocol reference](docs/local-runner.md)
+- [Conformance hand-run tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-conformance-standalone-tracer)
+- [Replay hand-run tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-replay)
+- [Local runner hand-run tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-local-runner)
+- [Local protocol reference](docs/REFERENCE.md#source-packages-paperclip-runner-docs-local-runner)
 - [Durable transport reference](docs/durable-recovery.md)
-- [Codex skillless Codex tutorial](docs/tutorials/codex.md)
+- [Codex skillless Codex tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-codex)
 - [Codex skillless Codex driver reference](docs/codex-driver.md)
 - [Live console protocol/server tutorial](docs/tutorials/live-console-protocol-server.md)
 - [Live console protocol/server reference](docs/live-console-protocol-server.md)
-- [Live console tutorial](docs/tutorials/live-console.md)
-- [Live console reference](docs/live-console.md)
-- [SDK console tutorial](docs/tutorials/sdk-console.md)
-- [SDK browser SDK reference](docs/sdk.md)
-- [SDK component decision record](docs/design/sdk-component-decisions.md)
-- [Capability semantic catalog and authorization](docs/capability-semantic-catalog.md)
-- [Capability live runnerd/Codex loop](docs/capability-live-runnerd-codex.md)
-- [Capability issue-thread UI](docs/capability-issue-thread-ui.md)
+- [Live console tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-live-console)
+- [Live console reference](docs/REFERENCE.md#source-packages-paperclip-runner-docs-live-console)
+- [SDK console tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-sdk-console)
+- [SDK browser SDK reference](docs/REFERENCE.md#source-packages-paperclip-runner-docs-sdk)
+- [SDK component decision record](docs/design/REFERENCE.md#source-packages-paperclip-runner-docs-design-sdk-component-decisions)
+- [Capability semantic catalog and authorization](docs/CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-semantic-catalog)
+- [Capability live runnerd/Codex loop](docs/CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-live-runnerd-codex)
+- [Capability issue-thread UI](docs/CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-issue-thread-ui)
 - [PRP compatibility/versioning policy](docs/protocol-compatibility.md)
 - [Adding a harness and permission-mode requirements](docs/adding-a-harness.md)
 - [PRP v1 expressiveness audit](spec/prp-v1-expressiveness-audit.md)
-- [Cumulative end-to-end tutorial](docs/tutorials/end-to-end.md)
+- [Cumulative end-to-end tutorial](docs/tutorials/REFERENCE.md#source-packages-paperclip-runner-docs-tutorials-end-to-end)
 
 Codex adds the package-local real-model reference driver, Live console adds the
 package-local browser console, and SDK extracts a reusable public SDK plus
@@ -1346,7 +1346,7 @@ uses scoped Paperclip tools; native filesystem and shell tools are denied.
 The provider-owned patch binds native instructions, preserves permission arguments,
 and removes provider auth from tool subprocesses. See the
 [protocol dossier](src/providers/kimi/README.md) and
-[release ledger](../../doc/plans/2026-10-28-kimi-code-runner-integration.md) for
+[release ledger](../../doc/PLANS-5.md#source-doc-plans-2026-10-28-kimi-code-runner-integration) for
 current evidence and limits.
 
 ## ACPX controller replacement regression tests
@@ -1373,5 +1373,5 @@ The failure controls distinguish a lost provider from a controller outage;
 matching a diagnostic after explicit close does not identify the cause of a
 hosted failure. Real Claude/ACPX acceptance, server/Postgres recovery, and
 Daytona deployment continuity need their own evidence. See the
-[remote continuity guide](../../doc/testing-native-remote-continuity.md) and the
+[remote continuity guide](../../doc/OPERATIONS.md#source-doc-testing-native-remote-continuity) and the
 [Daytona Product E2E suite](../../tests/runner-e2e/README.md).

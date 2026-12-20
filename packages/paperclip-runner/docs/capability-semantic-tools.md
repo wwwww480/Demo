@@ -24,7 +24,7 @@ A tool descriptor's `disposition` is either **`always_agent_tool`** or
 **`optional_agent_tool`**. Control-plane-owned operations are a separate frozen
 list, not a disposition — they are never exposed as tools. See
 [capability disposition](capability-disposition.md) and
-[authorization and exposure](capability-authorization-and-exposure.md).
+[authorization and exposure](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-authorization-and-exposure).
 
 The catalog holds **38 tools**: 14 always-agent tools and 24 optional tools
 across 9 groups.
@@ -87,7 +87,7 @@ Bindings, not descriptors, produce provider shapes, both derived from the same
   true, parameters}`.
 
 Because both bindings derive from one array, the fake-agent and Codex operation
-surfaces are byte-identical. The [conformance suite](capability-eval-conformance.md)
+surfaces are byte-identical. The [conformance suite](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-eval-conformance)
 asserts this parity (the 18/18 fake-agent/Codex operation matrix).
 
 ## Running the tests
@@ -102,9 +102,9 @@ that every optional group is present.
 
 ## Related
 
-- [Authorization and exposure](capability-authorization-and-exposure.md)
-- [Mock ControlPlanePort](capability-mock-control-plane-port.md)
-- [Eval conformance](capability-eval-conformance.md)
+- [Authorization and exposure](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-authorization-and-exposure)
+- [Mock ControlPlanePort](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-mock-control-plane-port)
+- [Eval conformance](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-eval-conformance)
 
 ## Reassigning existing tasks
 

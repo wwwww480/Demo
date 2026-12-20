@@ -293,5 +293,5 @@ Plugin runtime synchronization uses the agent's current skill access and immutab
 version resolver. A change to an installed skill invalidates its referencing
 agents. Private-source access changes also request reconciliation. This is a
 host-to-plugin hook, not a new agent-facing endpoint. See
-[contract](../../doc/plugins/AGENT_RUNTIME_SYNC.md#skills) and
+[contract](../../doc/plugins/REFERENCE.md#source-doc-plugins-agent-runtime-sync--skills) and
 [database coverage](../../server/src/__tests__/agent-runtime-skills.test.ts).

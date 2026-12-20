@@ -1,5 +1,4 @@
 import { pluginRunnerAiConnectionRequiredTestResult } from "../services/plugin-runner-ai-connection.js";
-import { HttpError } from "../errors.js";
 import type { AdapterRuntimeCommandSpec, ServerAdapterModule } from "./types.js";
 import { parseAdapterModelsEnv } from "../services/adapter-models-env.js";
 import { isAiKeyVerificationFailureCode } from "../services/ai-api-key-failures.js";
@@ -48,98 +47,7 @@ import {
   agentConfigurationDoc as codexAgentConfigurationDoc,
   models as codexModels,
 } from "@paperclipai/adapter-codex-local";
-import {
-  execute as cursorExecute,
-  listCursorSkills,
-  syncCursorSkills,
-  testEnvironment as cursorTestEnvironment,
-  sessionCodec as cursorSessionCodec,
-} from "@paperclipai/adapter-cursor-local/server";
-import {
-  agentConfigurationDoc as cursorAgentConfigurationDoc,
-  models as cursorModels,
-} from "@paperclipai/adapter-cursor-local";
-import {
-  execute as cursorCloudExecute,
-  getConfigSchema as getCursorCloudConfigSchema,
-  sessionCodec as cursorCloudSessionCodec,
-  startsNoHostProcess as cursorCloudStartsNoHostProcess,
-  testEnvironment as cursorCloudTestEnvironment,
-} from "@paperclipai/adapter-cursor-cloud/server";
-import { agentConfigurationDoc as cursorCloudAgentConfigurationDoc } from "@paperclipai/adapter-cursor-cloud";
-import {
-  execute as geminiExecute,
-  listGeminiSkills,
-  syncGeminiSkills,
-  testEnvironment as geminiTestEnvironment,
-  sessionCodec as geminiSessionCodec,
-  getConfigSchema as getGeminiConfigSchema,
-} from "@paperclipai/adapter-gemini-local/server";
-import {
-  agentConfigurationDoc as geminiAgentConfigurationDoc,
-  models as geminiModels,
-} from "@paperclipai/adapter-gemini-local";
-import {
-  execute as grokExecute,
-  listGrokSkills,
-  syncGrokSkills,
-  testEnvironment as grokTestEnvironment,
-  sessionCodec as grokSessionCodec,
-  GROK_DEVICE_LOGIN_COMMAND,
-  parseGrokDeviceLoginPrompt,
-} from "@paperclipai/adapter-grok-local/server";
-import {
-  agentConfigurationDoc as grokAgentConfigurationDoc,
-  models as grokModels,
-} from "@paperclipai/adapter-grok-local";
-import {
-  execute as kimiExecute,
-  listKimiSkills,
-  syncKimiSkills,
-  testEnvironment as kimiTestEnvironment,
-  sessionCodec as kimiSessionCodec,
-} from "@paperclipai/adapter-kimi-local/server";
-import {
-  agentConfigurationDoc as kimiAgentConfigurationDoc,
-  models as kimiModels,
-} from "@paperclipai/adapter-kimi-local";
-import {
-  createHermesGatewayServerAdapter,
-  createHermesLocalServerAdapter,
-} from "@paperclipai/hermes-paperclip-adapter";
-import {
-  execute as openCodeExecute,
-  listOpenCodeSkills,
-  syncOpenCodeSkills,
-  testEnvironment as openCodeTestEnvironment,
-  sessionCodec as openCodeSessionCodec,
-  listOpenCodeModels,
-} from "@paperclipai/adapter-opencode-local/server";
-import {
-  agentConfigurationDoc as openCodeAgentConfigurationDoc,
-  models as openCodeModels,
-} from "@paperclipai/adapter-opencode-local";
-import {
-  execute as openclawGatewayExecute,
-  startsNoHostProcess as openclawGatewayStartsNoHostProcess,
-  testEnvironment as openclawGatewayTestEnvironment,
-} from "@paperclipai/adapter-openclaw-gateway/server";
-import {
-  agentConfigurationDoc as openclawGatewayAgentConfigurationDoc,
-  models as openclawGatewayModels,
-} from "@paperclipai/adapter-openclaw-gateway";
-import { gatewayAdapterNetwork } from "./gateway-network.js";
 import { listCodexModels, refreshCodexModels } from "./codex-models.js";
-import { listCursorModels } from "./cursor-models.js";
-import {
-  execute as piExecute,
-  listPiSkills,
-  syncPiSkills,
-  testEnvironment as piTestEnvironment,
-  sessionCodec as piSessionCodec,
-  listPiModels,
-} from "@paperclipai/adapter-pi-local/server";
-import { agentConfigurationDoc as piAgentConfigurationDoc } from "@paperclipai/adapter-pi-local";
 import { BUILTIN_ADAPTER_TYPES } from "./builtin-adapter-types.js";
 import { buildExternalAdapters } from "./plugin-loader.js";
 import { isCloudManagedInstance } from "../services/cloud-instance.js";
@@ -148,10 +56,8 @@ import { NativeEnvironmentProbeCleanupError } from "../vendor/paperclip-runner/i
 import { processAdapter } from "./process/index.js";
 import { httpAdapter } from "./http/index.js";
 import {
-  DEFAULT_OPENCODE_RUNNER_MODEL,
   PaperclipRunnerProviderProfileError,
   DEFAULT_ACPX_RUNNER_MODELS,
-  QUALIFIED_OPENCODE_RUNNER_VERSION,
   resolvePaperclipRunnerProviderProfile,
 } from "../services/native-runtime/provider-profile.js";
 
@@ -162,7 +68,7 @@ async function verifyNativeAcpxApiKey(
   const env = config.env as Record<string, unknown> | undefined;
   const account = config.acpxAgent === "claude" ? { provider: "anthropic" as const, name: "Anthropic", key: "ANTHROPIC_API_KEY",
     routing: ["ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY"] }
-    : config.acpxAgent === "grok" ? { provider: "xai" as const, name: "xAI", key: "XAI_API_KEY", routing: ["XAI_BASE_URL", "GROK_BASE_URL"] } : null;
+    : null;
   if (!account || !env || typeof env[account.key] !== "string" || !env[account.key]
     || config.managedAiRouting || config.managedAiConnection || account.routing.some(key => env[key])) return result;
   try {
@@ -209,15 +115,6 @@ function buildNpmRuntimeCommandSpec(
     installCommand: canSelfInstall
       ? `if ! command -v ${shellQuote(command)} >/dev/null 2>&1; then ${installLine}; fi`
       : null,
-  };
-}
-
-function buildCursorRuntimeCommandSpec(config: Record<string, unknown>): AdapterRuntimeCommandSpec {
-  const command = readConfiguredCommand(config, "agent");
-  return {
-    command,
-    detectCommand: command,
-    installCommand: null,
   };
 }
 
@@ -268,24 +165,6 @@ const codexLoginCapability: AdapterLoginCapability = {
   getCommand: () => CODEX_DEVICE_LOGIN_COMMAND,
   parsePrompt: (output) => {
     const prompt = parseDeviceLoginPrompt(output);
-    return prompt ? { url: prompt.url, code: prompt.code } : null;
-  },
-};
-
-// The Grok interactive login capability. Grok runs `grok login --device-auth`
-// on a real pseudo-terminal, the same way Codex does. The flow shows a
-// one-time code that the user enters in the browser. The caller sets the
-// host-side timeout. The device-login flow writes its credential inside the
-// sandbox, so the capability declares no terminal credential capture and no
-// completion claim. `getCommand` is descriptive only: the login path selects
-// the real command from the closed key map in `login-command.ts`, never from
-// this member.
-const grokLoginCapability: AdapterLoginCapability = {
-  panelMode: "displayed_code",
-  timeoutPolicy: "caller_bounded",
-  getCommand: () => GROK_DEVICE_LOGIN_COMMAND,
-  parsePrompt: (output) => {
-    const prompt = parseGrokDeviceLoginPrompt(output);
     return prompt ? { url: prompt.url, code: prompt.code } : null;
   },
 };
@@ -410,16 +289,7 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
       timedOut: false,
       errorMessage: message,
       errorCode: "paperclip_runner_coordinator_required",
-      provider: ctx.config.provider === "opencode"
-        ? "opencode"
-        : ctx.config.provider === "claude_managed"
-          ? "anthropic"
-          : ctx.config.provider === "aws_agentcore"
-            ? "amazon-bedrock"
-        : ctx.config.provider === "acpx"
-            ? "acpx"
-            : ctx.config.provider === "cursor_cloud" ? "cursor"
-            : "codex",
+      provider: ctx.config.provider === "claude_managed" ? "anthropic" : ctx.config.provider === "acpx" ? "acpx" : "codex",
       summary: message,
     };
   },
@@ -445,85 +315,18 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         }],
       };
     }
-    if (profile.provider !== "cursor_cloud" && context.executionTarget?.kind === "remote" && context.executionTarget.transport === "sandbox" && context.executionTarget.runnerTask) {
+    if (context.executionTarget?.kind === "remote" && context.executionTarget.transport === "sandbox" && context.executionTarget.runnerTask) {
       // Managed connections probe through testManagedEnvironment. This path has
       // none, which a plugin Runner-task environment never runs.
       return pluginRunnerAiConnectionRequiredTestResult("paperclip_runner");
     }
-    if (profile.provider === "cursor_cloud") {
-      const failure = (code: string, message: string) => ({ adapterType: "paperclip_runner", status: "fail" as const, testedAt: new Date().toISOString(), checks: [{ code, level: "error" as const, message }] });
-      if (context.executionTarget?.kind === "remote") return failure("cursor_cloud_local_controller_required", "Select a local Paperclip controller. Cursor hosts the execution environment.");
-      const configuredEnv = context.config.env;
-      const binding = configuredEnv && typeof configuredEnv === "object" && !Array.isArray(configuredEnv)
-        ? (configuredEnv as Record<string, unknown>).CURSOR_API_KEY : undefined;
-      const apiKey = typeof binding === "string" ? binding : binding && typeof binding === "object" && "type" in binding && binding.type === "plain" && "value" in binding && typeof binding.value === "string" ? binding.value : "";
-      if (!apiKey.trim()) return failure("cursor_cloud_api_key_missing", "Bind a Cursor Cloud API key to CURSOR_API_KEY before testing.");
-      try {
-        const { remoteMcpRelayUrl } = await import("../services/native-runtime/remote-mcp-relay.js");
-        const { resolveCursorCloudPublicOrigin } = await import("../services/native-runtime/cursor-cloud-runtime.js");
-        const url = remoteMcpRelayUrl(resolveCursorCloudPublicOrigin() ?? "", "00000000-0000-4000-8000-000000000000");
-        const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", redirect: "error", signal: AbortSignal.timeout(5_000) });
-        await response.body?.cancel();
-        if (response.status !== 401) throw new Error("relay_unavailable");
-      } catch {
-        return failure("cursor_cloud_public_relay_unavailable", "Configure PAPERCLIP_PUBLIC_URL as a reachable HTTPS origin for /mcp/native-runs/. The callback must reject unauthenticated requests with HTTP 401. Expose only this callback path through the public proxy.");
+    if (profile.provider === "acpx") {
+      if (profile.acpxAgent === "codex") {
+        const { testNativeRunnerAuthentication } = await import("../services/native-runtime/setup-readiness.js");
+        return testNativeRunnerAuthentication(context, "codex", profile.model);
       }
       try {
-        const { CursorCloudClient } = await import("../vendor/paperclip-runner/index.js");
-        const { items } = await new CursorCloudClient({ apiKey }).listModels();
-        const listed = items.some(item => item.id === profile.model || item.aliases?.includes(profile.model));
-        return { adapterType: "paperclip_runner", status: "warn" as const, testedAt: new Date().toISOString(), checks: [
-          { code: "cursor_cloud_account_ready", level: "info" as const, message: "The bound Cursor Cloud API key can read its model catalog. No prompt was sent." },
-          { code: listed ? "cursor_cloud_model_listed" : "cursor_cloud_model_unlisted", level: listed ? "info" as const : "warn" as const,
-            message: listed ? "The selected model appears in this account's catalog." : "The selected model is absent from the recommended catalog. Cursor will decide whether this exact model is available when it runs." },
-          { code: "cursor_cloud_model_identity_unverified", level: "warn" as const, message: "This experimental integration forwards the selected model; Cursor does not acknowledge the effective model. Cloud commands use Cursor-managed permissions." },
-        ] };
-      } catch { return failure("cursor_cloud_account_unavailable", "Cursor Cloud could not validate the bound key. Check its Cloud Agents access and retry."); }
-    }
-    if (profile.provider === "muse") {
-      return { adapterType: "paperclip_runner", status: "warn" as const, testedAt: new Date().toISOString(),
-        checks: [{ code: "muse_background_test_required", level: "warn" as const, message: "Muse manages its model and billing. Verify the paired receiver and independent background reply in Paperclip; this read-only check does not wake Muse." }] };
-    }
-    if (profile.provider === "openai_dot") {
-      return { adapterType: "paperclip_runner", status: "warn" as const, testedAt: new Date().toISOString(),
-        checks: [{ code: "dot_event_test_required", level: "warn" as const, message: "Dot manages its model and billing. Validate the dedicated agent binding and event round trip in Paperclip; this read-only check does not wake the Dot." }] };
-    }
-    if (profile.provider === "acpx") {
-      try {
-        if (profile.acpxAgent === "antigravity") {
-          const { testAntigravityConnection } = await import("../services/antigravity-connection-probe.js");
-          return await testAntigravityConnection(context, profile.model);
-        }
-        if (profile.acpxAgent === "copilot") {
-          const configured = context.config.env;
-          const token = configured && typeof configured === "object" && !Array.isArray(configured)
-            ? (configured as Record<string, unknown>).COPILOT_GITHUB_TOKEN : undefined;
-          if (typeof token !== "string" || !token) {
-            return { adapterType: "paperclip_runner", status: "fail" as const, testedAt: new Date().toISOString(),
-              checks: [{ code: "COPILOT_AUTH_REQUIRED", level: "error" as const, message: "Select a saved Copilot token connection." }] };
-          }
-          const { probeCopilotExecutionTarget } = await import("../services/copilot-connection-probe.js");
-          await probeCopilotExecutionTarget(token, context.executionTarget, profile.model);
-          return { adapterType: "paperclip_runner", status: "pass" as const, testedAt: new Date().toISOString(),
-            checks: [{ code: "copilot_metadata_verified", level: "info" as const,
-              message: "The verified Copilot runtime authenticated this account and accepted the selected model. No model prompt was sent." }] };
-        }
-        if (profile.acpxAgent !== "claude" && profile.acpxAgent !== "grok" && profile.acpxAgent !== "cursor" && profile.acpxAgent !== "pi" && profile.acpxAgent !== "kimi") throw new Error("Select Codex to use the native Codex runner.");
-        if (profile.acpxAgent === "kimi") {
-          const environment = context.config.env as Record<string, unknown> | undefined;
-          if (typeof environment?.KIMI_API_KEY !== "string" || !environment.KIMI_API_KEY.trim()) {
-            return { adapterType: "paperclip_runner", status: "fail" as const, testedAt: new Date().toISOString(),
-              checks: [{ code: "KIMI_AUTH_REQUIRED", level: "error" as const, message: "Bind a company secret to KIMI_API_KEY in the agent environment." }] };
-          }
-        }
         const target = context.executionTarget;
-        if (profile.acpxAgent === "kimi") {
-          const { probeKimiExecutionTarget } = await import("../services/kimi-connection-probe.js");
-          await probeKimiExecutionTarget((context.config.env as Record<string, string>).KIMI_API_KEY, target, profile.model, { companyId: context.companyId });
-          return { adapterType: "paperclip_runner", status: "pass" as const, testedAt: new Date().toISOString(),
-            checks: [{ code: "kimi_metadata_verified", level: "info" as const,
-              message: "The selected environment verified the pinned Kimi Code runtime. Its Code model catalog accepted the credential and lists the exact selected model. No model prompt was sent." }] };
-        }
         if (target?.kind === "remote") {
           const probe = await runAdapterExecutionTargetShellCommand(
             `acpx-platform-${crypto.randomUUID()}`, target, "uname -s && uname -m",
@@ -531,8 +334,10 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
           );
           if (probe.timedOut || probe.exitCode !== 0) throw new Error("Could not verify the remote ACPX runner platform.");
           const [os, arch] = probe.stdout.trim().split(/\s+/);
-          if (!((os === "Linux" && (arch === "x86_64" || (profile.acpxAgent === "claude" && ["aarch64", "arm64"].includes(arch)))) || (os === "Darwin" && (arch === "arm64" || (!["grok"].includes(profile.acpxAgent) && arch === "x86_64"))))) {
-            throw new Error(`ACPX ${profile.acpxAgent} requires a qualified Linux ${profile.acpxAgent === "claude" ? "x64/ARM64" : "x64"} or macOS architecture.`);
+          const compatible = (os === "Linux" && ["x86_64", "aarch64", "arm64"].includes(arch))
+            || (os === "Darwin" && ["x86_64", "arm64"].includes(arch));
+          if (!compatible) {
+            throw new Error("Claude ACP requires a qualified Linux or macOS architecture.");
           }
           return verifyNativeAcpxApiKey(context.config, {
             adapterType: "paperclip_runner", status: "warn" as const, testedAt: new Date().toISOString(),
@@ -540,8 +345,8 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
               message: "The remote platform is supported. Runtime package integrity and readiness must still be verified by the remote runner before launch." }],
           });
         }
-        const { probeAcpxClaudeInstallation, probeAcpxGrokInstallation, probeAcpxCursorInstallation, probeAcpxPiInstallation } = await import("../vendor/paperclip-runner/live/index.js");
-        await (profile.acpxAgent === "pi" ? probeAcpxPiInstallation : profile.acpxAgent === "grok" ? probeAcpxGrokInstallation : profile.acpxAgent === "cursor" ? probeAcpxCursorInstallation : probeAcpxClaudeInstallation)(profile.model);
+        const { probeAcpxClaudeInstallation } = await import("../vendor/paperclip-runner/live/index.js");
+        await probeAcpxClaudeInstallation(profile.model);
         return verifyNativeAcpxApiKey(context.config, {
           adapterType: "paperclip_runner", status: "pass" as const, testedAt: new Date().toISOString(),
           checks: [{ code: "acpx_runtime_ready", level: "info" as const, message: `ACPX ${profile.acpxAgent} runtime is installed and verified. Model access is checked when it runs.` }],
@@ -550,18 +355,6 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         // The selected managed credential home must outlive an uncertain
         // native retirement. Its caller retains writeback until proof arrives.
         if (error instanceof NativeEnvironmentProbeCleanupError) throw error;
-        if (profile.acpxAgent === "antigravity") {
-          const { antigravityConnectionProbeFailure } = await import("../services/antigravity-connection-probe.js");
-          return antigravityConnectionProbeFailure(context.companyId, error);
-        }
-        if (profile.acpxAgent === "copilot") {
-          const details = error instanceof HttpError && error.details && typeof error.details === "object" && !Array.isArray(error.details)
-            ? error.details as Record<string, unknown> : {};
-          const codes = ["COPILOT_AUTH_REQUIRED", "COPILOT_ENTITLEMENT_DENIED", "COPILOT_MODEL_UNAVAILABLE", "COPILOT_INSTALLATION_INVALID", "COPILOT_REQUEST_FAILED"];
-          const code = typeof details.code === "string" && codes.includes(details.code) ? details.code : "COPILOT_REQUEST_FAILED";
-          return { adapterType: "paperclip_runner", status: "fail" as const, testedAt: new Date().toISOString(),
-            checks: [{ code, level: "error" as const, message: error instanceof HttpError ? error.message : "Copilot metadata verification failed." }] };
-        }
         return {
           adapterType: "paperclip_runner", status: "fail" as const, testedAt: new Date().toISOString(),
           checks: [{
@@ -589,68 +382,41 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         }],
       };
     }
-    if (profile.provider === "aws_agentcore") {
-      return {
-        adapterType: "paperclip_runner",
-        status: "warn" as const,
-        testedAt: new Date().toISOString(),
-        checks: [{
-          code: "aws_agentcore_profile_selected",
-          level: "info" as const,
-          message: `AWS AgentCore profile ${profile.agentCoreProfileId} is selected with retention acknowledged. Its stored qualification, invocation limits, and estimated spend ceiling are verified before the first turn.`,
-        }, {
-          code: "aws_agentcore_retention_notice",
-          level: "warn" as const,
-          message: "AgentCore Memory retains short-term events for 90 days; the spend ceiling is an estimate, not an AWS currency hard stop.",
-        }],
-      };
-    }
     if (profile.provider === "codex") {
       const { testNativeRunnerAuthentication } = await import("../services/native-runtime/setup-readiness.js");
       return testNativeRunnerAuthentication(context, "codex", profile.model);
     }
-    const result = await openCodeTestEnvironment(context);
-    return { ...result, adapterType: "paperclip_runner" };
+    return {
+      adapterType: "paperclip_runner",
+      status: "fail" as const,
+      testedAt: new Date().toISOString(),
+      checks: [{ code: "paperclip_runner_provider_unsupported", level: "error" as const, message: "This snapshot keeps Claude and Codex providers." }],
+    };
   },
   listSkills: listCodexSkills, skillListingEnvKeys: [],
   syncSkills: syncCodexSkills,
   sessionCodec: codexSessionCodec,
   models: [
     ...codexModels,
-    { id: DEFAULT_OPENCODE_RUNNER_MODEL, label: "OpenRouter · DeepSeek V4 Flash 0731" },
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
-    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   listModels: async () => [
     ...await listCodexModels(),
-    { id: DEFAULT_OPENCODE_RUNNER_MODEL, label: "OpenRouter · DeepSeek V4 Flash 0731" },
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
-    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   refreshModels: async () => [
     ...await refreshCodexModels(),
-    { id: DEFAULT_OPENCODE_RUNNER_MODEL, label: "OpenRouter · DeepSeek V4 Flash 0731" },
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
-    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   supportsLocalAgentJwt: false,
   supportsInstructionsBundle: true,
   instructionsPathKey: "instructionsFilePath",
   requiresMaterializedRuntimeSkills: false,
-  getRuntimeCommandSpec: (config) => config.provider === "claude_managed"
-    || config.provider === "aws_agentcore"
-    || config.provider === "acpx"
-    || config.provider === "cursor_cloud"
+  getRuntimeCommandSpec: (config) => config.provider === "claude_managed" || config.provider === "acpx"
     ? { command: "paperclip-runnerd", detectCommand: null, installCommand: null }
-    : config.provider === "opencode"
-      ? buildNpmRuntimeCommandSpec(
-          config,
-          "opencode",
-          `opencode-ai@${QUALIFIED_OPENCODE_RUNNER_VERSION}`,
-        )
-      : buildNpmRuntimeCommandSpec(config, "codex", "@openai/codex@0.177.4"),
+    : buildNpmRuntimeCommandSpec(config, "codex", "@openai/codex@0.177.4"),
   agentConfigurationDoc:
-    "# Paperclip Runner\n\nAdapter: paperclip_runner\n\nRuns Codex, OpenCode, Claude Managed, AWS AgentCore, or ACPX Claude/Grok Build/Cursor/Pi through the Rust Paperclip runner and authenticated PRP transport. Pi accepts an explicit provider/model ID and uses the company credentials bound to the agent environment. GitHub Copilot requires a saved GitHub token and an explicitly selected available model. Managed providers use company-scoped qualified profiles, explicit retention acknowledgement, and spend limits. A user creates each Claude Managed (Anthropic managed agent) profile through POST /api/companies/{companyId}/managed-agent-profiles; agent credentials cannot create, qualify or list one.\n",
+    "# Paperclip Runner\n\nAdapter: paperclip_runner\n\nRuns Codex, Claude Managed, and Claude/Codex over ACP through the Paperclip Runner. Managed Claude sessions require a qualified company profile, retention acknowledgement, and a spend ceiling.\n",
   getConfigSchema: () => ({
     fields: [
       {
@@ -660,30 +426,16 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         default: "codex",
         options: [
           { value: "codex", label: "Codex" },
-          { value: "opencode", label: `OpenCode ${QUALIFIED_OPENCODE_RUNNER_VERSION}` },
           { value: "claude_managed", label: "Claude Managed" },
-          { value: "aws_agentcore", label: "AWS AgentCore" },
           { value: "acpx", label: "ACP agents" },
-          { value: "cursor_cloud", label: "Cursor Cloud (experimental)" },
         ],
-        hint: "Select a local provider, company-qualified managed provider, or an ACP agent.",
+        hint: "Choose Codex, Claude Managed, or the ACP transport.",
       },
       {
         key: "acpxAgent", label: "ACP agent", type: "select" as const, default: "claude",
-        options: PAPERCLIP_RUNNER_ACPX_PROFILES.filter(profile => profile.qualified).map(profile => ({ value: profile.value, label: profile.label })),
+        options: PAPERCLIP_RUNNER_ACPX_PROFILES.filter(profile => profile.qualified && profile.value === "claude").map(profile => ({ value: profile.value, label: profile.label })),
         meta: { visibleWhen: { key: "provider", value: "acpx" } },
       },
-      ...[
-        { key: "repoUrl", label: "GitHub repository" },
-        { key: "repoRef", label: "Starting ref" },
-        { key: "prUrl", label: "Pull request URL" },
-        { key: "cloudEnvName", label: "Cursor cloud environment" },
-      ].map(field => ({ ...field, type: "text" as const, meta: { visibleWhen: { key: "provider", value: "cursor_cloud" } } })),
-      ...[
-        { key: "workOnCurrentBranch", label: "Work on current branch" },
-        { key: "autoCreatePR", label: "Auto-create pull request" },
-        { key: "skipReviewerRequest", label: "Skip reviewer request" },
-      ].map(field => ({ ...field, type: "toggle" as const, default: false, meta: { visibleWhen: { key: "provider", value: "cursor_cloud" } } })),
       {
         key: "codexPermissionMode",
         label: "Codex permission mode",
@@ -696,30 +448,6 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         meta: { visibleWhen: { key: "provider", value: "codex" } },
       },
       {
-        key: "opencodePermissionMode",
-        label: "OpenCode permission mode",
-        type: "select" as const,
-        default: PAPERCLIP_RUNNER_PERMISSION_CAPABILITIES.opencode.defaultMode,
-        options: PAPERCLIP_RUNNER_PERMISSION_CAPABILITIES.opencode.options.map(
-          ({ value, label }) => ({ value, label }),
-        ),
-        hint: PAPERCLIP_RUNNER_PERMISSION_CAPABILITIES.opencode.description,
-        meta: { visibleWhen: { key: "provider", value: "opencode" } },
-      },
-      {
-        key: "acpxSessionMode",
-        label: "Cursor mode",
-        type: "select" as const,
-        default: "agent",
-        options: [
-          { value: "agent", label: "Agent" },
-          { value: "plan", label: "Plan" },
-          { value: "ask", label: "Ask" },
-        ],
-        hint: "Select Cursor's session mode. Permissions and company approval rules still apply.",
-        meta: { visibleWhen: { key: "acpxAgent", value: "cursor" } },
-      },
-      {
         key: "acpxPermissionMode",
         label: "ACPX permission mode",
         type: "select" as const,
@@ -729,15 +457,6 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         ),
         hint: PAPERCLIP_RUNNER_PERMISSION_CAPABILITIES.acpx.description,
         meta: { visibleWhen: { key: "provider", value: "acpx" } },
-      },
-      {
-        key: "model",
-        label: "Provider model",
-        type: "text" as const,
-        default: "",
-        placeholder: DEFAULT_OPENCODE_RUNNER_MODEL,
-        hint: "OpenCode uses provider/model form. ACPX Claude accepts Claude model IDs, including custom IDs.",
-        meta: { visibleWhen: { key: "provider", value: "opencode" } },
       },
       {
         key: "managedProfileId",
@@ -764,54 +483,6 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         meta: { visibleWhen: { key: "provider", value: "claude_managed" } },
       },
       {
-        key: "agentCoreProfileId",
-        label: "AgentCore profile",
-        type: "text" as const,
-        required: true,
-        hint: "Company-scoped qualified AgentCore profile ID or key.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
-        key: "maxEstimatedSessionCostUsd",
-        label: "Estimated session ceiling (USD)",
-        type: "number" as const,
-        default: 1,
-        hint: "Paperclip estimate; AWS does not provide a per-session currency hard stop.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
-        key: "maxIterations",
-        label: "Maximum iterations",
-        type: "number" as const,
-        default: 8,
-        hint: "Must be between 1 and the qualified maximum of 8.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
-        key: "maxOutputTokens",
-        label: "Maximum output tokens",
-        type: "number" as const,
-        default: 4_096,
-        hint: "Must be between 1 and the qualified maximum of 4096.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
-        key: "timeoutSeconds",
-        label: "Invocation timeout (seconds)",
-        type: "number" as const,
-        default: 300,
-        hint: "Must be between 1 and the qualified maximum of 300 seconds.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
-        key: "agentCoreRetentionAcknowledged",
-        label: "Acknowledge 90-day Memory retention",
-        type: "toggle" as const,
-        default: false,
-        hint: "The qualified AgentCore profile retains short-term Memory events for 90 days.",
-        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
-      },
-      {
         key: "lifecycleMode",
         label: "Runner lifecycle",
         type: "select" as const,
@@ -833,190 +504,6 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
     ],
   }),
   loginCapability: codexLoginCapability,
-};
-
-const cursorLocalAdapter: ServerAdapterModule = {
-  type: "cursor",
-  runtimeToolDelivery: "environment",
-  execute: cursorExecute,
-  testEnvironment: cursorTestEnvironment,
-  listSkills: listCursorSkills, skillListingEnvKeys: ["HOME"],
-  syncSkills: syncCursorSkills,
-  sessionCodec: cursorSessionCodec,
-  sessionManagement: getAdapterSessionManagement("cursor") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  models: cursorModels,
-  listModels: listCursorModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: buildCursorRuntimeCommandSpec,
-  agentConfigurationDoc: cursorAgentConfigurationDoc,
-};
-
-const cursorCloudAdapter: ServerAdapterModule = {
-  type: "cursor_cloud",
-  startsNoHostProcess: cursorCloudStartsNoHostProcess,
-  runtimeToolDelivery: "invocation_context",
-  execute: cursorCloudExecute,
-  testEnvironment: cursorCloudTestEnvironment,
-  sessionCodec: cursorCloudSessionCodec,
-  sessionManagement: getAdapterSessionManagement("cursor_cloud") ?? undefined,
-  models: [],
-  supportsLocalAgentJwt: false,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: false,
-  agentConfigurationDoc: cursorCloudAgentConfigurationDoc,
-  getConfigSchema: getCursorCloudConfigSchema,
-};
-
-const geminiLocalAdapter: ServerAdapterModule = {
-  type: "gemini_local",
-  runtimeToolDelivery: "environment",
-  execute: geminiExecute,
-  testEnvironment: geminiTestEnvironment,
-  acp: {
-    agentId: "gemini",
-    skillsMode: "ephemeral",
-    prerequisites: {
-      nodeRange: ">=24.11.0",
-      packages: ["@google/gemini-cli"],
-    },
-  },
-  listSkills: listGeminiSkills, skillListingEnvKeys: ["HOME"],
-  syncSkills: syncGeminiSkills,
-  sessionCodec: geminiSessionCodec,
-  sessionManagement: getAdapterSessionManagement("gemini_local") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  models: geminiModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: (config) =>
-    buildNpmRuntimeCommandSpec(config, "gemini", "@google/gemini-cli"),
-  agentConfigurationDoc: geminiAgentConfigurationDoc,
-  getConfigSchema: getGeminiConfigSchema,
-};
-
-const grokLocalAdapter: ServerAdapterModule = {
-  type: "grok_local",
-  runtimeToolDelivery: "environment",
-  execute: grokExecute,
-  testEnvironment: grokTestEnvironment,
-  listSkills: listGrokSkills, skillListingEnvKeys: [],
-  syncSkills: syncGrokSkills,
-  sessionCodec: grokSessionCodec,
-  sessionManagement: getAdapterSessionManagement("grok_local") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  models: grokModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: (config) => ({
-    command: readConfiguredCommand(config, "grok"),
-    detectCommand: readConfiguredCommand(config, "grok"),
-    installCommand: null,
-  }),
-  agentConfigurationDoc: grokAgentConfigurationDoc,
-  loginCapability: grokLoginCapability,
-};
-
-const kimiLocalAdapter: ServerAdapterModule = {
-  type: "kimi_local",
-  runtimeToolDelivery: "environment",
-  execute: kimiExecute,
-  testEnvironment: kimiTestEnvironment,
-  acp: {
-    agentId: "kimi",
-    skillsMode: "ephemeral",
-    prerequisites: {
-      nodeRange: ">=20.0.0",
-      packages: ["@moonshot-ai/kimi-code"],
-    },
-  },
-  listSkills: listKimiSkills, skillListingEnvKeys: ["KIMI_CODE_HOME", "HOME"],
-  syncSkills: syncKimiSkills,
-  sessionCodec: kimiSessionCodec,
-  sessionManagement: getAdapterSessionManagement("kimi_local") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  models: kimiModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: (config) =>
-    buildNpmRuntimeCommandSpec(config, "kimi", "@moonshot-ai/kimi-code"),
-  agentConfigurationDoc: kimiAgentConfigurationDoc,
-};
-
-const hermesGatewayAdapter: ServerAdapterModule = {
-  ...createHermesGatewayServerAdapter({ network: gatewayAdapterNetwork }),
-  needsNoManagedSandbox: true,
-  runtimeToolDelivery: "invocation_context",
-};
-
-const hermesLocalAdapter: ServerAdapterModule = {
-  ...createHermesLocalServerAdapter(),
-  runtimeToolDelivery: "environment",
-};
-
-const openclawGatewayAdapter: ServerAdapterModule = {
-  type: "openclaw_gateway",
-  startsNoHostProcess: openclawGatewayStartsNoHostProcess,
-  needsNoManagedSandbox: true,
-  runtimeToolDelivery: "invocation_context",
-  execute: (ctx) => openclawGatewayExecute(ctx, gatewayAdapterNetwork()),
-  testEnvironment: (ctx) => openclawGatewayTestEnvironment(ctx, gatewayAdapterNetwork()),
-  models: openclawGatewayModels,
-  supportsLocalAgentJwt: false,
-  supportsInstructionsBundle: false,
-  requiresMaterializedRuntimeSkills: false,
-  agentConfigurationDoc: openclawGatewayAgentConfigurationDoc,
-};
-
-const openCodeLocalAdapter: ServerAdapterModule = {
-  type: "opencode_local",
-  runtimeToolDelivery: "environment",
-  execute: openCodeExecute,
-  testEnvironment: openCodeTestEnvironment,
-  listSkills: listOpenCodeSkills, skillListingEnvKeys: ["HOME"],
-  syncSkills: syncOpenCodeSkills,
-  sessionCodec: openCodeSessionCodec,
-  models: openCodeModels,
-  sessionManagement: getAdapterSessionManagement("opencode_local") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  listModels: listOpenCodeModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: (config) => buildNpmRuntimeCommandSpec(config, "opencode", "opencode-ai"),
-  agentConfigurationDoc: openCodeAgentConfigurationDoc,
-};
-
-const piLocalAdapter: ServerAdapterModule = {
-  type: "pi_local",
-  runtimeToolDelivery: "environment",
-  execute: piExecute,
-  testEnvironment: piTestEnvironment,
-  listSkills: listPiSkills, skillListingEnvKeys: ["HOME"],
-  syncSkills: syncPiSkills,
-  sessionCodec: piSessionCodec,
-  sessionManagement: getAdapterSessionManagement("pi_local") ?? undefined,
-  supportsToolRefreshOnResume: true,
-  models: [],
-  listModels: listPiModels,
-  supportsLocalAgentJwt: true,
-  supportsInstructionsBundle: true,
-  instructionsPathKey: "instructionsFilePath",
-  requiresMaterializedRuntimeSkills: true,
-  getRuntimeCommandSpec: (config) =>
-    buildNpmRuntimeCommandSpec(config, "pi", "@mariozechner/pi-coding-agent"),
-  agentConfigurationDoc: piAgentConfigurationDoc,
 };
 
 const headlessAdapter: ServerAdapterModule = {
@@ -1063,16 +550,6 @@ function registerBuiltInAdapters() {
     claudeLocalAdapter,
     codexLocalAdapter,
     paperclipRunnerAdapter,
-    openCodeLocalAdapter,
-    piLocalAdapter,
-    cursorCloudAdapter,
-    cursorLocalAdapter,
-    geminiLocalAdapter,
-    grokLocalAdapter,
-    kimiLocalAdapter,
-    hermesGatewayAdapter,
-    hermesLocalAdapter,
-    openclawGatewayAdapter,
     processAdapter,
     httpAdapter,
     headlessAdapter,

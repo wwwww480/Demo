@@ -43,13 +43,13 @@ The five default tool grants are usable through the existing connection APIs and
 
 Connection management always intersects the current human's authority, including in responsible-user shadow mode. Personal self-service remains available where the human setup surface permits it; sharing and assignments require authority over their targets. Current run/work-mode/trust restrictions, scoped grants and explicit grant removal remain effective. No existing-agent permissions are backfilled. Agent-issued gateway clients preserve this delegation at every use, even after the setup run ends.
 
-See [the authorization and qualification record](plans/2026-10-13-connection-api-parity.md) and the operation-reviewed [agent access maps](../maps/agent-access-map/connection-setup.md). Human consent, credential entry and identity confirmation remain bounded handoffs to saved setup.
+See [the authorization and qualification record](PLANS-3.md#source-doc-plans-2026-10-13-connection-api-parity) and the operation-reviewed [agent access maps](../maps/agent-access-map/connection-setup.md). Human consent, credential entry and identity confirmation remain bounded handoffs to saved setup.
 
 Authorized policy administration includes user-requested changes that loosen the acting agent’s own tool controls. These writes remain bounded by management grants, resource scope and the responsible user’s current authority; they do not need an additional approval solely because the agent is a target. Subsequent tool calls obey the resulting policy. Agents cannot approve their own governed action requests or edit their own principal permission grants.
 
 ## Individual interaction restrictions
 
-Optional incoming and outgoing [interaction permissions](agent-interaction-permissions.md)
+Optional incoming and outgoing [interaction permissions](AGENTS-AND-RUNS.md#source-doc-agent-interaction-permissions)
 can narrow assignments, mentions, comments, task edits, and peer configuration.
 Missing settings preserve these defaults; no existing agent is backfilled and
 new agents do not persist default overrides. A human permission manager sets
@@ -91,7 +91,7 @@ it uses existing conversation identity and authenticated execution-request recor
 including same-task retry ancestry. It does not expand inherited boundaries or
 grant privileged tools. Backlog assignments retain the existing human requester
 without starting a run. Reassignment transactionally cancels prior human requests,
-including service/plugin writes; cancelled runs cannot authorize later retries. See [low-trust presets](LOW-TRUST-PRESETS.md) for containment details.
+including service/plugin writes; cancelled runs cannot authorize later retries. See [low-trust presets](WORKFLOWS.md#source-doc-low-trust-presets) for containment details.
 
 Project or repository access is a separate boundary from exact-task direction.
 A workspace project denial appears on the task with a link to the agent's

@@ -279,11 +279,11 @@ screenshot matrix and by the server-side projection for a live session; the
 projection reads only durable records and decides nothing, so UI-side state math
 is a defect by construction. The scripted (`fake`) mode drives the conformance
 suite and replay offline; the Codex (live) mode requires a locally authenticated
-Codex. See [execution modes and identity](capability-execution-modes.md) for the
-mode and eligibility rules, and [the live runnerd/Codex loop](capability-live-runnerd-codex.md)
+Codex. See [execution modes and identity](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-execution-modes) for the
+mode and eligibility rules, and [the live runnerd/Codex loop](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-live-runnerd-codex)
 for the session API. The package server blocks every request to a real
 Paperclip API, and the evidence suite proves no such request occurred. The same
-topology serves the [clean-room chat](capability-clean-room-chat.md): the only
+topology serves the [clean-room chat](CAPABILITIES.md#source-packages-paperclip-runner-docs-capability-clean-room-chat): the only
 difference is a mock tenant seeded with a company, an agent, and one blank issue
 instead of a recorded eval case.
 
@@ -294,7 +294,7 @@ adapter, but this package must remain independently buildable, testable, and
 runnable against the mock adapter.
 
 The proposed Standalone seam is recorded in
-[Standalone Thin Paperclip Adapter Boundary](design/standalone-thin-paperclip-adapter.md).
+[Standalone Thin Paperclip Adapter Boundary](design/REFERENCE.md#source-packages-paperclip-runner-docs-design-standalone-thin-paperclip-adapter).
 It keeps one dependency direction, branches only after Paperclip workspace and
 environment realization, composes a package-owned `NativeSessionBackend` with
 a server-bound `ControlPlanePort`, and returns to the existing Paperclip

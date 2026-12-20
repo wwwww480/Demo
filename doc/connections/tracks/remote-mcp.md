@@ -2,7 +2,7 @@
 
 Use this track when the provider publishes an **official, Cloud-reachable remote HTTP MCP server** whose tool surface and read/write capabilities match what Paperclip users expect — and whose auth/fields can be represented by the common `AppDefinition` contract with zero or minimal runtime code.
 
-> **Baseline:** An operator can already connect any standards-compliant remote HTTP MCP server through **Connect your own MCP server** or **Paste a config** with no code change (see [GENERIC-REMOTE-MCP.md](../GENERIC-REMOTE-MCP.md)). A curated catalog entry adds branding, tailored fields, validation, reviewed scope defaults, and support copy — nothing else. It converges on the exact same connection, gateway, and review pipeline.
+> **Baseline:** An operator can already connect any standards-compliant remote HTTP MCP server through **Connect your own MCP server** or **Paste a config** with no code change (see [GENERIC-REMOTE-MCP.md](../CATALOG-A-M.md#source-doc-connections-generic-remote-mcp)). A curated catalog entry adds branding, tailored fields, validation, reviewed scope defaults, and support copy — nothing else. It converges on the exact same connection, gateway, and review pipeline.
 
 ## When NOT to use Track A alone
 
@@ -153,7 +153,7 @@ packages/shared/src/app-definitions.test.ts       # manifest/provider assertions
 
 ## Step-by-Step Authoring Sequence
 
-1. **Brand first:** Follow [CONNECTOR-ICONS.md](../CONNECTOR-ICONS.md). Add the official SVG (or ≥128×128 PNG) to `ui/public/brands/apps/` and register in `ui/public/brands/apps/manifest.json`. Ingestion fails closed if branding is missing.
+1. **Brand first:** Follow [CONNECTOR-ICONS.md](../CATALOG-A-M.md#source-doc-connections-connector-icons). Add the official SVG (or ≥128×128 PNG) to `ui/public/brands/apps/` and register in `ui/public/brands/apps/manifest.json`. Ingestion fails closed if branding is missing.
 2. **Permission review:** Add the method's reviewed scopes, supported actions, provider restrictions, and official evidence URL to [tool-method-permission-reviews.json](../tool-method-permission-reviews.json). Never request all advertised scopes automatically.
 3. **Author durable source & regenerate:** Edit `scripts/ingest-app-definitions.mjs` or `scripts/app-definition-overrides/<slug>.json`, then regenerate definitions:
    ```sh

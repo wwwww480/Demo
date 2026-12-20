@@ -1,6 +1,6 @@
 # Paperclip Runner internals
 
-Developer notes for native Runner harnesses, adapter conversion, remote runtimes, and restart recovery. To add a harness, start with [RUNNER-INTEGRATION-PLAYBOOK.md](RUNNER-INTEGRATION-PLAYBOOK.md).
+Developer notes for native Runner harnesses, adapter conversion, remote runtimes, and restart recovery. To add a harness, start with [RUNNER-INTEGRATION-PLAYBOOK.md](AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook).
 
 ## Managed Cloud runner images
 
@@ -102,12 +102,12 @@ qualification remains pending and admission is closed by default. An isolated
 company can use a finite trusted server-startup candidate authorization bound
 to the exact model, local platform, profile and native closure. Live acceptance
 on 1.5.2 remains open. Workspace OAuth is not runtime authentication. See the
-[current plan and ledger](plans/2026-11-22-antigravity-qualification.md).
+[current plan and ledger](PLANS-6.md#source-doc-plans-2026-11-22-antigravity-qualification).
 
 To add a harness/provider to the new native Paperclip Runner, use
 [create-runner-adapter](../.agents/skills/create-runner-adapter/SKILL.md), the
-[Runner integration playbook](RUNNER-INTEGRATION-PLAYBOOK.md) and its
-[working templates](runner-integration-templates.md). They cover requirements,
+[Runner integration playbook](AGENTS-AND-RUNS.md#source-doc-runner-integration-playbook) and its
+[working templates](AGENTS-AND-RUNS-2.md#source-doc-runner-integration-templates). They cover requirements,
 protocol research, implementation, packaging, and real end-to-end acceptance.
 Existing direct adapters remain a compatibility boundary; their authoring and
 agent conversion are outside this playbook.
@@ -272,7 +272,7 @@ their original names and offsets. See the [Runner guide](../packages/paperclip-r
 
 Test questions, saved plan revisions, approval before task handoff, status
 lookups, and `/new` preserving chat history. Hiring additionally requires the
-operator-controlled [runner API tools](runner-api-tools.md) rollout; enabling
+operator-controlled [runner API tools](AGENTS-AND-RUNS-2.md#source-doc-runner-api-tools) rollout; enabling
 Agent Chat does not enable that API surface. Failed-turn retries restore the
 selected run's user comments so the agent can answer the original request.
 
@@ -438,7 +438,7 @@ transaction and `native-controller-recovery.ts`; do not add a second snapshot
 writer. The private versioned metadata is limited to 4 KiB. Its importer handles
 one verified retained source while the source disk is available. Workspace and
 provider-backup migrations remain with their storage owners. See
-[the continuity verification guide](testing-native-remote-continuity.md) for
+[the continuity verification guide](OPERATIONS.md#source-doc-testing-native-remote-continuity) for
 the direct/prepared transport and three-controller continuation fixtures.
 An upgrade readiness report contains preliminary native evidence, not permission
 to remove a deployment volume. Keep the checkpoint pool bounded and measure all
@@ -603,7 +603,7 @@ to `per_turn`, as do remote targets, other harnesses and managed providers
 without warm support. An explicit `per_turn` or `warm` choice
 ("Turn by turn" or "Warm session" in the agent's Runner lifecycle field) always
 wins, and a session keeps the policy it was admitted with. The measurements are
-in [`plans/2026-11-07-warm-follow-up-ttft.md`](plans/2026-11-07-warm-follow-up-ttft.md).
+in [`plans/2026-11-07-warm-follow-up-ttft.md`](PLANS-6.md#source-doc-plans-2026-11-07-warm-follow-up-ttft).
 
 A warm local runner outlives its turn, so it carries a 7-minute reconnect grace
 (`localRunnerProcessReconnectGraceMs`, the same grace remote runners use). If its

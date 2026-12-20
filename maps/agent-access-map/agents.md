@@ -66,7 +66,7 @@ consent; some controls require a board actor.
 `GET /api/agents/{id}/interaction-permissions` follows configuration-read access.
 `PATCH /api/agents/{id}/interaction-permissions` is restricted to board-authenticated
 human permission managers (`users:manage_permissions`); agents cannot change it.
-Optional [interaction restrictions](../../doc/agent-interaction-permissions.md)
+Optional [interaction restrictions](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-interaction-permissions)
 can independently deny peer configuration despite a configure/suggest grant.
 
 `agents:read` permits redacted configuration, configured skills, instruction content,
@@ -192,7 +192,7 @@ write returns `409`. Revision-guarded writes preserve unchanged redacted values
 at their original paths. Configuration read/configure authority, company scope,
 instruction-path restrictions, environment/account checks, revision history, and
 activity attribution still apply. YAML does not expose a permission-grant or
-lifecycle mutation shortcut. See [the format](../../doc/agent-configuration-yaml.md).
+lifecycle mutation shortcut. See [the format](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-configuration-yaml).
 
 Capability ID: `agents/instructions`.
 

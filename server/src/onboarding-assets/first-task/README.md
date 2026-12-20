@@ -2,7 +2,7 @@
 
 The company wizard now opens a standing chat and starts a live welcome after the
 thread is visible. It creates no task or project; see
-[`doc/onboarding-chat.md`](../../../../doc/onboarding-chat.md).
+[`doc/onboarding-chat.md`](../../../../doc/WORKFLOWS.md#source-doc-onboarding-chat).
 These assets remain for existing onboarding tasks and explicit legacy fixtures.
 
 Everything the very first agent is told during onboarding lives here as plain

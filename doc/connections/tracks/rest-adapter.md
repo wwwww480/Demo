@@ -8,7 +8,7 @@ Use this track when an official remote HTTP MCP server **does not exist**, is **
 
 - **Standard REST registry adapters:** `server/src/services/connectors/supabase/` and `server/src/services/connectors/vercel/`, registered in `server/src/services/connectors/rest-registry.ts`.
 - **Dual-transport (MCP + REST fallback/migration):** `server/src/google-workspace-rest-tools/` (`GOOGLE_WORKSPACE_TOOL_TRANSPORT`).
-- **Stateful REST adapter + live UI pane + bundled skill:** `server/src/services/connectors/browser-use-cloud/` (see [BROWSER-USE.md](../BROWSER-USE.md)).
+- **Stateful REST adapter + live UI pane + bundled skill:** `server/src/services/connectors/browser-use-cloud/` (see [BROWSER-USE.md](../CATALOG-A-M.md#source-doc-connections-browser-use)).
 
 ## When to Choose Track B Over Track A
 
@@ -69,7 +69,7 @@ interface RestConnector {
 ## Catalog, Auth, and UX Pairing
 
 A Track B adapter still ships through the standard catalog pipeline:
-- Official branding in `ui/public/brands/apps/` + `manifest.json` ([CONNECTOR-ICONS.md](../CONNECTOR-ICONS.md)).
+- Official branding in `ui/public/brands/apps/` + `manifest.json` ([CONNECTOR-ICONS.md](../CATALOG-A-M.md#source-doc-connections-connector-icons)).
 - Reviewed `AppDefinition` with `transport: "rest_api"`, auth mode (`oauth` or `api_key`), `tenantFields` / `credentialFields`, and entry in `doc/connections/tool-method-permission-reviews.json`.
 - If OAuth requires a Paperclip-owned fixed-callback app, pair this track with [Track C: Managed OAuth & Multi-Service Suites](./managed-oauth-suite.md).
 - If agents need standing workflow guidance to chain the REST tools effectively, pair with [Track D: Connector-Provided Skills & Agent Instructions](./connector-skills.md).

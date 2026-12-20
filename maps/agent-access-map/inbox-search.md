@@ -197,7 +197,7 @@ for human toasts. Agent task mutations may notify participating humans.
 Policy: Company membership and task/run read checks precede human participation
 checks. Creator, current human assignee, commenter, deliberate actor, or explicit
 user mention qualifies; agent ownership and responsible-user attribution alone do
-not. See [toast semantics](../../doc/TOASTS.md).
+not. See [toast semantics](../../doc/WORKFLOWS.md#source-doc-toasts).
 
 Evidence: `source-only` — [socket projection](../../server/src/realtime/live-events-ws.ts)
 and [eligibility](../../server/src/realtime/task-toast-eligibility.ts).

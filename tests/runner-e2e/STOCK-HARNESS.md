@@ -1,7 +1,7 @@
 # Stock harness with Paperclip
 
 This suite covers the instruction reductions tracked in the
-[working checklist](../../doc/plans/2026-10-02-stock-harness-paperclip-checklist.md).
+[working checklist](../../doc/PLANS-2.md#source-doc-plans-2026-10-02-stock-harness-paperclip-checklist).
 Existing context-integrity and chat evals supplied a custom QA instruction
 bundle. Their passing results therefore did not qualify a hire with the tiny
 production default. The new suite omits that fixture bundle and lets the public
@@ -224,7 +224,7 @@ quality or broad performance equivalence, and does not compare #14920 before/aft
 
 ## Measured comparison and unresolved delivery
 
-The [dated live report](../../doc/plans/2026-10-02-stock-harness-live-comparison.md)
+The [dated live report](../../doc/PLANS-2.md#source-doc-plans-2026-10-02-stock-harness-live-comparison)
 and its safe JSON projection contain the per-profile/case comparison, exact
 source hashes, all campaign and recovery links, timing/usage, cost coverage,
 security failures, clipping limits and publication-layout recovery. Candidate

@@ -6,8 +6,8 @@ Use this track when:
 
 ## Reference Implementations
 
-- **Multi-service suite + managed OAuth + service consent picker:** [GOOGLE-WORKSPACE.md](../GOOGLE-WORKSPACE.md), [GOOGLE-WORKSPACE-SERVICE-CONSENT.md](../GOOGLE-WORKSPACE-SERVICE-CONSENT.md), `packages/shared/src/google-workspace-connectors.ts`.
-- **Managed OAuth (personal + dedicated-agent grants):** [GITHUB.md](../GITHUB.md).
+- **Multi-service suite + managed OAuth + service consent picker:** [GOOGLE-WORKSPACE.md](../GOOGLE-WORKSPACE.md), [GOOGLE-WORKSPACE-SERVICE-CONSENT.md](../CATALOG-A-M.md#source-doc-connections-google-workspace-service-consent), `packages/shared/src/google-workspace-connectors.ts`.
+- **Managed OAuth (personal + dedicated-agent grants):** [GITHUB.md](../CATALOG-A-M.md#source-doc-connections-github).
 - **Cloud broker architecture & routes:** `paperclip-cloud/docs/managed-oauth-broker.md`, `paperclip-cloud/docs/google-connector-deploy-bootstrap.md`, `paperclip-cloud/docs/github-connector-deploy-bootstrap.md`.
 
 ## Deciding Whether Managed OAuth Is Needed

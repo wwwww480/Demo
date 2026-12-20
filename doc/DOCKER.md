@@ -316,7 +316,7 @@ it with connector metadata before rollout. Workload OIDC takes precedence when
 both authorities are present. Turning the feature flag off hides new
 Vercel-backed setup; existing connections keep resolving while workload OIDC or
 the bootstrap token remains available. Missing or invalid authority fails
-closed. See the [Vercel Connect operator guide](./connections/VERCEL-CONNECT.md).
+closed. See the [Vercel Connect operator guide](connections/CATALOG-N-Z.md#source-doc-connections-vercel-connect).
 
 ## Claude + Codex Local Adapters in Docker
 

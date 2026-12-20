@@ -21,7 +21,7 @@ Agent access: [companion](../agent-access-map/recovery.md).
   conversation context and bounded attempts, without blindly replaying tools.
   Remote native runners can retain their active turn across main-server replacement
   using the encrypted Postgres controller journal. See the five-minute contract
-  and qualification recipe in [remote continuity](../../doc/testing-native-remote-continuity.md#replacing-the-main-server).
+  and qualification recipe in [remote continuity](../../doc/OPERATIONS.md#source-doc-testing-native-remote-continuity--replacing-the-main-server).
   Restart recovery respects live heartbeat preparation before workspace
   synchronization finishes. PostgreSQL regressions cover unchanged ownership,
   no duplicate dispatch, and later recovery after preparation leaves the registry.
@@ -91,7 +91,7 @@ Project changes alone preserve selected files.
 
 Thinking appears immediately after Retry, before the request completes.
 Technical source/run details remain in deliberate diagnostics. The
-[task recovery contract](../../doc/task-recovery.md) describes receipt identity,
+[task recovery contract](../../doc/AGENTS-AND-RUNS-2.md#source-doc-task-recovery) describes receipt identity,
 fresh workspaces, bounded retries, historical adoption and service incidents.
 
 ### `run-detail`
@@ -414,7 +414,7 @@ The [settlement regressions](../../server/src/services/heartbeat/recovery.test.t
 cover other-controller fencing and owner loss. Provider boundaries are controlled
 in these tests; they do not qualify a live sandbox export.
 
-For an abandoned native controller, follow the [stop-verification procedure](../../doc/native-workspace-finalization-recovery.md)
+For an abandoned native controller, follow the [stop-verification procedure](../../doc/AGENTS-AND-RUNS-2.md#source-doc-native-workspace-finalization-recovery)
 with a disposable deployment. A new platform-bound owner recovers automatically
 only after the harness signs proof that the exact deployment fully stopped.
 Legacy owners require independently verified stop evidence through the operator

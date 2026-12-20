@@ -1,5 +1,7 @@
 # Adapter Authoring Notes
 
+Demo retains the Claude and Codex adapters. The adjacent [compatibility packages](../adapter-compat/) expose data and parsers needed by the shared code.
+
 In-repo notes for adapter authors. The user-facing guide lives at
 [`docs/adapters/creating-an-adapter.md`](../../docs/adapters/creating-an-adapter.md);
 this file holds invariants that are easy to violate from inside the adapter

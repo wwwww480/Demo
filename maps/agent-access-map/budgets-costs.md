@@ -27,7 +27,7 @@ for format, permission checks, evidence and maintenance.
 Prompt injection classification is a separate `prompt_injection` service charge,
 with user/agent/task/project attribution and no heartbeat receipt linkage. Unknown
 billing retains its reservation until correction; agent deletion cannot erase
-that hold. See [accounting behavior](../../doc/prompt-injection-prevention.md).
+that hold. See [accounting behavior](../../doc/INTEGRATIONS.md#source-doc-prompt-injection-prevention).
 
 ## `cost-reporting`
 

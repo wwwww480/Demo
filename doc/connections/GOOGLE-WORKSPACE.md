@@ -106,7 +106,7 @@ tools.
 
 Google results are untrusted content. The prompt-injection guard checks them
 before an agent receives them; see
-[Google Workspace content](../prompt-injection-prevention.md#google-workspace-content)
+[Google Workspace content](../INTEGRATIONS.md#source-doc-prompt-injection-prevention--google-workspace-content)
 for what it covers and what it does not.
 
 The catalog reuses the existing reviewed Google mark (`google-people.svg`),
@@ -211,7 +211,7 @@ still controls it. A customer-owned OAuth app remains a separate setup method.
 
 Do not upgrade or unpin existing verification instances as an implementation
 step. Qualify the selected-scope flow on an isolated reviewer staging app first.
-See [service consent](GOOGLE-WORKSPACE-SERVICE-CONSENT.md) for the app/broker
+See [service consent](CATALOG-A-M.md#source-doc-connections-google-workspace-service-consent) for the app/broker
 deployment order and live verification gates.
 
 ## Developer Preview enrollment
@@ -486,7 +486,7 @@ broker; the independent app card and customer-owned OAuth method remain
 available. This supports profile-by-profile rollout and rollback without
 collapsing the nine cards into one app.
 
-See [Gmail connection](./GMAIL.md) for the detailed enrollment, signing,
+See [Gmail connection](CATALOG-A-M.md#source-doc-connections-gmail) for the detailed enrollment, signing,
 encryption, environment-isolation, and security review runbook inherited by all
 profiles.
 

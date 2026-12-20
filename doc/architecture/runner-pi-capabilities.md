@@ -46,7 +46,7 @@ IAM credentials from Pi's environment. Bedrock's provider-scoped bearer key is
 supported. Those paid results retain their original profile-19 identity;
 current integration is verified separately by source, package and CI checks.
 Accounting and the wider platform/provider matrix remain deferred. See the
-[readiness plan](../plans/2026-10-02-pi-production-readiness.md#current-delivery-scope--2026-10-08)
+[readiness plan](../PLANS-2.md#source-doc-plans-2026-10-02-pi-production-readiness--current-delivery-scope--2026-10-08)
 for the exact source/image evidence and merge status.
 
 All dated checkpoints below describe historical qualification attempts. Their

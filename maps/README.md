@@ -171,7 +171,7 @@ isolated instance. Use the actual agent identity, target and work mode. Assert t
 allowed result and relevant denial (another company/private resource, wrong
 owner, missing grant, invalid run, restricted mode or resolver). Mutations also
 need persisted state/attribution and retry behavior. Capture evidence using the
-[existing artifact workflow](../doc/AGENT-ARTIFACTS.md); keep executed run results
+[existing artifact workflow](../doc/AGENTS-AND-RUNS.md#source-doc-agent-artifacts); keep executed run results
 separate from generated `maps/generated/coverage.json`, which lists page references.
 
 ## Local authorship and generated indexes

@@ -3,7 +3,7 @@
 `antigravity-agent-journey.runner-antigravity.local.saved-subscription-two-turn`
 converts the recorded 38-step setup/first-task and 9-step follow-up into one
 explicit-only Product E2E cell. It is excluded from `--all` and scheduled paid
-matrices. The [conversion brief](../../doc/plans/2026-10-29-antigravity-journey-to-eval.md)
+matrices. The [conversion brief](../../doc/PLANS-5.md#source-doc-plans-2026-10-29-antigravity-journey-to-eval)
 records all 47 source-step dispositions, immutable source hashes, original grades,
 earlier failures and evidence limits.
 

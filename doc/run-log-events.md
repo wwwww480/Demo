@@ -20,5 +20,5 @@ file storage uses S3, new stdout/stderr NDJSON logs use the same stack bucket
 and configured prefix under `run-logs/`, with existing run references in
 Postgres. Local-disk instances remain local. Raw provider traces have their own
 restricted, encrypted object path. See
-[run evidence storage](run-evidence-storage.md) for batching, durability,
+[run evidence storage](AGENTS-AND-RUNS-2.md#source-doc-run-evidence-storage) for batching, durability,
 configuration, migration, retention, and qualification boundaries.

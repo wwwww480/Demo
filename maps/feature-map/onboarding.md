@@ -69,7 +69,7 @@ No execution tasks or projects should exist yet. Request an interview or describ
 a goal and clear exit criteria, then accept the suggested task. Verify one
 standalone task is created. Reload chat and ensure the welcome is not repeated.
 Also verify an explicit task-creation request uses the normal handoff directly.
-See [chat-first onboarding](../../doc/onboarding-chat.md). Legacy first-task asset
+See [chat-first onboarding](../../doc/WORKFLOWS.md#source-doc-onboarding-chat). Legacy first-task asset
 evaluations cover existing task-based onboarding, not this chat landing.
 
 For Codex or Claude, choose the harness to prove automatic first-agent runner

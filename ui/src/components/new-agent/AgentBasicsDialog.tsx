@@ -163,27 +163,12 @@ export function AgentBasicsDialog({
       !adapter.disabled &&
       adapter.supportedRunners?.length !== 0,
   );
-  const wrapperSupports = (harness: string) =>
-    Boolean(nativeRunner) &&
-    (!nativeRunner?.supportedAdapters || nativeRunner.supportedAdapters.includes(harness));
-  const copilotAvailable =
-    (!cloud || harnessPolicy.isCloudRunnerProviderAllowed("copilot")) &&
-    wrapperSupports("copilot_runtime") &&
-    PAPERCLIP_RUNNER_ACPX_PROFILES.some((profile) => profile.value === "copilot" && profile.qualified);
-  const kimiAvailable =
-    (!cloud || harnessPolicy.isCloudRunnerProviderAllowed("kimi")) &&
-    wrapperSupports("kimi_local") &&
-    experimental.data?.enableNativeRunner === true &&
-    PAPERCLIP_RUNNER_ACPX_PROFILES.some((profile) => profile.value === "kimi" && profile.qualified);
   const antigravityQualified = PAPERCLIP_RUNNER_ACPX_PROFILES.some(
     (profile) => profile.value === "antigravity" && profile.qualified,
   );
   const antigravityCandidate = nativeRunner?.candidateHarnesses?.find(
     (candidate) => candidate.agent === "antigravity",
   );
-  const antigravityAvailable =
-    (!cloud || harnessPolicy.isCloudRunnerProviderAllowed("antigravity")) &&
-    wrapperSupports("antigravity_runtime");
   const choices = useMemo(
     () => [
       ...(adapters ?? []).filter(
@@ -197,15 +182,11 @@ export function AgentBasicsDialog({
             harnessPolicy,
             nativeRunnerEnabled: experimental.data?.enableNativeRunner === true,
           }) &&
-          (!cloud || adapter.type !== "cursor_cloud" || adapter.supportedRunners?.includes("paperclip")) &&
           !["process", "http"].includes(adapter.type) &&
           !getAdapterDisplay(adapter.type).comingSoon,
       ),
-      ...(copilotAvailable ? [{ ...nativeRunner!, type: "copilot_runtime" }] : []),
-      ...(antigravityAvailable ? [{ ...nativeRunner!, type: "antigravity_runtime" }] : []),
-      ...(kimiAvailable ? [{ ...nativeRunner!, type: "kimi_runtime" }] : []),
     ],
-    [adapters, antigravityAvailable, cloud, copilotAvailable, experimental.data?.enableNativeRunner, harnessPolicy, kimiAvailable, nativeRunner],
+    [adapters, cloud, experimental.data?.enableNativeRunner, harnessPolicy],
   );
   const baseChoiceTypes = useMemo(() => choices.map((adapter) => adapter.type), [choices]);
   const managedHarnesses = useManagedAiHarnessChoices({

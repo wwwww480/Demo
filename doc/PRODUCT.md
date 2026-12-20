@@ -64,7 +64,7 @@ Agents have an **Advanced** tab for editing their settings across all configurat
 as a versioned YAML document. Instructions, skills, tools, channels, trust,
 secret operations, API keys, and revision restore use their existing domain APIs.
 It edits the same configuration as the regular settings pages, validates before saving, preserves masked secrets, and rejects
-stale edits. See [Agent configuration YAML](agent-configuration-yaml.md).
+stale edits. See [Agent configuration YAML](AGENTS-AND-RUNS.md#source-doc-agent-configuration-yaml).
 
 Existing Claude, Codex, and Grok Build agents can upgrade from the legacy runner on their
 Harness / Runtime page when Paperclip Runner is the qualified default for their
@@ -306,7 +306,7 @@ reads and execution selection. Web-server files are disposable caches
 and staging, so compatible replacement servers can read, edit and deliver protected
 versions from the same database and remote object storage. Explicit linked-local
 sources retain local behavior. Active or recovering run pins prevent deletion even
-after an agent detaches the skill. See [ephemeral-server skills](skill-ephemeral-web-servers.md)
+after an agent detaches the skill. See [ephemeral-server skills](WORKFLOWS.md#source-doc-skill-ephemeral-web-servers)
 for conversion, compatibility and qualification boundaries.
 
 The governing rule is: **skill permissions are opt-in restrictions, not opt-in capabilities**. Missing skill grants never create a denial in an otherwise unconfigured company, and ordinary skill work does not require board confirmation, a draft-only workflow, or an activation approval.
@@ -335,7 +335,7 @@ packages with an exact restore recipe may expire; later use requires access to t
 original repository and commit.
 External package storage keeps repository contents out of the control-plane database;
 per-turn checks reuse verified local files while rechecking current skill access.
-See [automatic storage and recovery](skill-package-storage.md).
+See [automatic storage and recovery](WORKFLOWS.md#source-doc-skill-package-storage).
 
 Project-derived skills inherit current project access. Access through any originating
 project is sufficient, including the responsible-user restrictions on agent execution.
@@ -397,7 +397,7 @@ Canonical mode design and command expectations live in `doc/DEPLOYMENT-MODES.md`
 
 ## Further Detail
 
-See [TASKS.md](./TASKS.md) for the task management data model.
+See [TASKS.md](WORKFLOWS.md#source-doc-tasks) for the task management data model.
 
 ---
 
@@ -469,7 +469,7 @@ separate identity linking in Paperclip. Shared channels reserve one project, not
 a pool phone number; group admission and publication are disabled. Dedicated
 allocation retains one selected number and individually enabled groups.
 
-See [iMessage Photon](connections/IMESSAGE-PHOTON.md) for the implementation
+See [iMessage Photon](connections/CATALOG-A-M-2.md#source-doc-connections-imessage-photon) for the implementation
 contract, setup, recovery, boundaries, and qualification status.
 ### Persistent agent conversations
 
@@ -529,7 +529,7 @@ Confirmed project creation appears as a durable card in the shared task transcri
 An optional announcement card shares product news with board users on opening
 or returning to Paperclip. Dismissals persist per user across companies and
 browsers within an instance. Operators can disable fetching independently of
-telemetry. See [Announcements](ANNOUNCEMENTS.md).
+telemetry. See [Announcements](UPSTREAM-REFERENCE.md#source-doc-announcements).
 
 The self-hosted GitHub star prompt only enrolls companies first observed with
 fewer than five completed tasks. Companies already at five or more are skipped.
@@ -671,7 +671,7 @@ Authorized policy administration includes user-requested changes that loosen the
 
 Ordinary tool approvals remain reviewable without an implicit one-hour deadline. Authenticated OAuth refresh preserves a pending approval for the same saved action and authorization. Sign-in repair retains an accepted decision and resumes through connection-change events after revalidation; changed consent, permissions, credentials or action targets require a new review. Current access, explicit deadlines, task closure and execution receipts remain enforced.
 
-The implementation, operation inventory, permission matrix and fixture qualification are recorded in [Agent API parity for connection configuration](plans/2026-10-13-connection-api-parity.md). Provider fixtures establish API behavior; they do not constitute live provider setup or an empirical agent-success claim.
+The implementation, operation inventory, permission matrix and fixture qualification are recorded in [Agent API parity for connection configuration](PLANS-3.md#source-doc-plans-2026-10-13-connection-api-parity). Provider fixtures establish API behavior; they do not constitute live provider setup or an empirical agent-success claim.
 
 ## Budget control behavior
 

@@ -5,7 +5,7 @@ Product map: [Steering and queued messages](../feature-map/steering.md).
 Feature ID: `steering`.
 
 Pending agent-authored input is rechecked against current
-[interaction restrictions](../../doc/agent-interaction-permissions.md) per item,
+[interaction restrictions](../../doc/AGENTS-AND-RUNS.md#source-doc-agent-interaction-permissions) per item,
 including when a human steers it. A denied item receives a permanent refusal;
 other allowed items retain their own authority. History and already running
 execution remain intact. Restoring a setting does not replay refused input.

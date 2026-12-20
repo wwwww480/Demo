@@ -79,11 +79,11 @@ The host-only `GET /api/instance/task-drain?idleSleepSafety=1&scheduledWake=1`
 extension reports the earliest supported future routine deadline under an owned
 idle hold. It requires signed Cloud control authority; company agents and tenant
 admin tokens cannot use it. It does not grant routine management or execution
-authority. See the [hosting protocol](../../doc/idle-sleep-safety.md#scheduled-routine-wake-protocol)
+authority. See the [hosting protocol](../../doc/IDLE-WORK.md#source-doc-idle-sleep-safety--scheduled-routine-wake-protocol)
 and [route authorization tests](../../server/src/__tests__/instance-settings-routes.test.ts).
 The signed `scheduledWake=domain-deadlines-v1` catalog can combine this routine
 obligation with other supported domain deadlines. Its generation receipt is
-mandatory even when no future alarm remains. See [domain scope](../../doc/idle-domain-deadlines.md).
+mandatory even when no future alarm remains. See [domain scope](../../doc/IDLE-WORK.md#source-doc-idle-domain-deadlines).
 These are local contract checks, not a live provider sleep/wake qualification.
 
 ## `run-now`

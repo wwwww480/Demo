@@ -77,11 +77,11 @@ Choose the lightest track that actually satisfies the agreed user jobs. Tracks c
 Every connector on every track must uphold these non-negotiable rules:
 
 ### 1. Plane P2 Boundary (Rule D7)
-Every connector is a **plane P2** resource credential governed by the Paperclip instance — never a sign-in authenticator. **Sign-in tokens are never reused as resource tokens; `id.paperclip.ing` never stores resource tokens or hosts a connections hub.** Durable provider tokens live in the instance vault (`company_secrets` / user-scoped secrets), or in an operator's Vercel account for reviewed [Vercel Connect](./VERCEL-CONNECT.md) remote MCP methods. See [README.md#identity-vs-connections](./README.md#identity-vs-connections).
+Every connector is a **plane P2** resource credential governed by the Paperclip instance — never a sign-in authenticator. **Sign-in tokens are never reused as resource tokens; `id.paperclip.ing` never stores resource tokens or hosts a connections hub.** Durable provider tokens live in the instance vault (`company_secrets` / user-scoped secrets), or in an operator's Vercel account for reviewed [Vercel Connect](CATALOG-N-Z.md#source-doc-connections-vercel-connect) remote MCP methods. See [README.md#identity-vs-connections](./README.md#identity-vs-connections).
 
 ### 2. Read/Write Defaults & Permission Reviews
 - New tool connections request the provider-documented permissions needed for their supported **read and write** actions. Prefer write/draft capability as default; fold read-only switches under **Advanced**.
-- Every tool method must have an entry in [tool-method-permission-reviews.json](./tool-method-permission-reviews.json) recording requested scopes, supported actions, restrictions, official evidence, and live-proof status. Ingestion uses its scope list as `scopesHint`; never automatically request every scope an authorization server advertises. See [CONNECTOR-PERMISSION-AUDIT.md](./CONNECTOR-PERMISSION-AUDIT.md).
+- Every tool method must have an entry in [tool-method-permission-reviews.json](./tool-method-permission-reviews.json) recording requested scopes, supported actions, restrictions, official evidence, and live-proof status. Ingestion uses its scope list as `scopesHint`; never automatically request every scope an authorization server advertises. See [CONNECTOR-PERMISSION-AUDIT.md](VERIFICATION.md#source-doc-connections-connector-permission-audit).
 - Provider `insufficient_scope` responses become actionable `oauth_insufficient_scope` errors without echoing raw provider text or credentials.
 
 ### 3. Credential Ownership & Isolation
@@ -96,7 +96,7 @@ Every connector is a **plane P2** resource credential governed by the Paperclip 
 - Connector-agnostic stored-content deletion (`GET/POST /api/tool-connections/:id/stored-content/deletion`, `DELETE /api/tool-connections/:id?deleteStoredContent=true`) covers tool-call summaries, approval previews, delivered results, and settled run transcripts automatically — do not bypass the standard gateway/audit storage paths.
 
 ### 5. Official Branding
-Every store-visible connector needs an official, sanitized local mark in `ui/public/brands/apps/` and an entry in `ui/public/brands/apps/manifest.json` before exposure. Follow [CONNECTOR-ICONS.md](./CONNECTOR-ICONS.md) and run `node scripts/check-app-brand-assets.mjs`.
+Every store-visible connector needs an official, sanitized local mark in `ui/public/brands/apps/` and an entry in `ui/public/brands/apps/manifest.json` before exposure. Follow [CONNECTOR-ICONS.md](CATALOG-A-M.md#source-doc-connections-connector-icons) and run `node scripts/check-app-brand-assets.mjs`.
 
 ---
 
@@ -173,7 +173,7 @@ A connector PR is ready only when every applicable item is true:
 ---
 
 ### Chat Channel Connectors
-*Moved to [Track E: Chat & Conversation Channels](./tracks/chat-channel.md).* See also [CHAT-CONNECTOR-UX.md](./CHAT-CONNECTOR-UX.md) and [CHAT-QUESTION-COVERAGE.md](./CHAT-QUESTION-COVERAGE.md).
+*Moved to [Track E: Chat & Conversation Channels](./tracks/chat-channel.md).* See also [CHAT-CONNECTOR-UX.md](CATALOG-A-M.md#source-doc-connections-chat-connector-ux) and [CHAT-QUESTION-COVERAGE.md](VERIFICATION.md#source-doc-connections-chat-question-coverage).
 
 ### Question Experience Inventory
 *Moved to [Track E: Question Experience Inventory (Q01–Q11)](./tracks/chat-channel.md#question-experience-inventory-q01q11).*

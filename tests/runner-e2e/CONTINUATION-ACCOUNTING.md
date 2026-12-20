@@ -32,7 +32,7 @@ checkpoints. Existing result validation, billing collection, sanitation,
 publication and cleanup apply. Missing usage is not zero cost. Paid results are
 fresh measurements, distinct from deterministic provider fixtures.
 
-See the [scenario matrix](../../doc/plans/2026-09-22-continuation-accounting-baseline.md)
+See the [scenario matrix](../../doc/PLANS.md#source-doc-plans-2026-09-22-continuation-accounting-baseline)
 for deterministic fault, replay, spending and ownership coverage. Infrastructure
 failures are not induced in paid cells; their cross-lane allowance semantics are
 covered by actual scheduler tests with controlled failures.
