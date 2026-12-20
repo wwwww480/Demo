@@ -1,3 +1,9 @@
+> **Demo 源码研究快照** · 基于 Paperclip 的 [`0f5f639`](https://github.com/paperclipai/paperclip/commit/0f5f639ff4bc8412db87022c24043f0b94c3eb15)，供画图和阅读源码使用。下文的安装和发布说明来自上游。
+>
+> - **架构和流程图**可从[功能地图](maps/feature-map/README.md)、[代理访问地图](maps/agent-access-map/README.md)和[架构文档](doc/architecture/)入手，并用 [API 路由](server/src/routes/)、[编排服务](server/src/services/)、[前端页面](ui/src/pages/)和[共享契约](packages/shared/src/)核对。
+> - **数据模型图**可对照[数据库表结构](packages/db/src/schema/)、[迁移](packages/db/src/migrations/)和[数据库文档](doc/DATABASE.md)。
+> - **部署图**可从[部署概览](docs/deploy/overview.md)和[环境变量](docs/deploy/environment-variables.md)入手，用 [Dockerfile](Dockerfile)、[Compose](docker/docker-compose.yml)、[ECS 任务定义](docker/ecs-task-definition.json)和 [Runner 架构](doc/architecture/paperclip-runner.md)核对服务、端口、存储与运行边界。
+
 <p align="center">
   <img src="doc/assets/banner.jpg" alt="Paperclip is the app people use to manage AI agents for work." width="720" />
 </p>
