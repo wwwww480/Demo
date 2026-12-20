@@ -289,7 +289,11 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
       timedOut: false,
       errorMessage: message,
       errorCode: "paperclip_runner_coordinator_required",
-      provider: ctx.config.provider === "claude_managed" ? "anthropic" : ctx.config.provider === "acpx" ? "acpx" : "codex",
+      provider: ctx.config.provider === "claude_managed"
+        ? "anthropic"
+        : ctx.config.provider === "aws_agentcore"
+          ? "amazon-bedrock"
+          : ctx.config.provider === "acpx" ? "acpx" : "codex",
       summary: message,
     };
   },
@@ -321,11 +325,8 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
       return pluginRunnerAiConnectionRequiredTestResult("paperclip_runner");
     }
     if (profile.provider === "acpx") {
-      if (profile.acpxAgent === "codex") {
-        const { testNativeRunnerAuthentication } = await import("../services/native-runtime/setup-readiness.js");
-        return testNativeRunnerAuthentication(context, "codex", profile.model);
-      }
       try {
+        if (profile.acpxAgent !== "claude") throw new Error("Select Codex to use the native Codex runner.");
         const target = context.executionTarget;
         if (target?.kind === "remote") {
           const probe = await runAdapterExecutionTargetShellCommand(
@@ -382,6 +383,22 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         }],
       };
     }
+    if (profile.provider === "aws_agentcore") {
+      return {
+        adapterType: "paperclip_runner",
+        status: "warn" as const,
+        testedAt: new Date().toISOString(),
+        checks: [{
+          code: "aws_agentcore_profile_selected",
+          level: "info" as const,
+          message: `AWS AgentCore profile ${profile.agentCoreProfileId} is selected with retention acknowledged. Its stored qualification, invocation limits, and estimated spend ceiling are verified before the first turn.`,
+        }, {
+          code: "aws_agentcore_retention_notice",
+          level: "warn" as const,
+          message: "AgentCore Memory retains short-term events for 90 days; the spend ceiling is an estimate, not an AWS currency hard stop.",
+        }],
+      };
+    }
     if (profile.provider === "codex") {
       const { testNativeRunnerAuthentication } = await import("../services/native-runtime/setup-readiness.js");
       return testNativeRunnerAuthentication(context, "codex", profile.model);
@@ -399,24 +416,27 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
   models: [
     ...codexModels,
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
+    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   listModels: async () => [
     ...await listCodexModels(),
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
+    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   refreshModels: async () => [
     ...await refreshCodexModels(),
     { id: DEFAULT_ACPX_RUNNER_MODELS.claude, label: "Claude Opus 5.5" },
+    { id: "global.anthropic.claude-sonnet-4-6", label: "Amazon Bedrock · Claude Sonnet 4.6 (global)" },
   ],
   supportsLocalAgentJwt: false,
   supportsInstructionsBundle: true,
   instructionsPathKey: "instructionsFilePath",
   requiresMaterializedRuntimeSkills: false,
-  getRuntimeCommandSpec: (config) => config.provider === "claude_managed" || config.provider === "acpx"
+  getRuntimeCommandSpec: (config) => config.provider === "claude_managed" || config.provider === "aws_agentcore" || config.provider === "acpx"
     ? { command: "paperclip-runnerd", detectCommand: null, installCommand: null }
     : buildNpmRuntimeCommandSpec(config, "codex", "@openai/codex@0.177.4"),
   agentConfigurationDoc:
-    "# Paperclip Runner\n\nAdapter: paperclip_runner\n\nRuns Codex, Claude Managed, and Claude/Codex over ACP through the Paperclip Runner. Managed Claude sessions require a qualified company profile, retention acknowledgement, and a spend ceiling.\n",
+    "# Paperclip Runner\n\nAdapter: paperclip_runner\n\nRuns Codex, Claude Managed, Claude on AWS AgentCore, and Claude/Codex over ACP through the Paperclip Runner. Managed Claude sessions require a qualified company profile, retention acknowledgement, and a spend ceiling.\n",
   getConfigSchema: () => ({
     fields: [
       {
@@ -427,9 +447,10 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         options: [
           { value: "codex", label: "Codex" },
           { value: "claude_managed", label: "Claude Managed" },
+          { value: "aws_agentcore", label: "Claude on AWS AgentCore" },
           { value: "acpx", label: "ACP agents" },
         ],
-        hint: "Choose Codex, Claude Managed, or the ACP transport.",
+        hint: "Choose Codex or a Claude runtime.",
       },
       {
         key: "acpxAgent", label: "ACP agent", type: "select" as const, default: "claude",
@@ -481,6 +502,54 @@ const paperclipRunnerAdapter: ServerAdapterModule = {
         default: false,
         hint: "Claude Managed is stateful beta and is not eligible for ZDR or HIPAA modes.",
         meta: { visibleWhen: { key: "provider", value: "claude_managed" } },
+      },
+      {
+        key: "agentCoreProfileId",
+        label: "AgentCore profile",
+        type: "text" as const,
+        required: true,
+        hint: "Company-scoped qualified AgentCore profile ID or key.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
+      },
+      {
+        key: "maxEstimatedSessionCostUsd",
+        label: "Estimated session ceiling (USD)",
+        type: "number" as const,
+        default: 1,
+        hint: "Paperclip estimate; AWS does not provide a per-session currency hard stop.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
+      },
+      {
+        key: "maxIterations",
+        label: "Maximum iterations",
+        type: "number" as const,
+        default: 8,
+        hint: "Must be between 1 and the qualified maximum of 8.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
+      },
+      {
+        key: "maxOutputTokens",
+        label: "Maximum output tokens",
+        type: "number" as const,
+        default: 4_096,
+        hint: "Must be between 1 and the qualified maximum of 4096.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
+      },
+      {
+        key: "timeoutSeconds",
+        label: "Invocation timeout (seconds)",
+        type: "number" as const,
+        default: 300,
+        hint: "Must be between 1 and the qualified maximum of 300 seconds.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
+      },
+      {
+        key: "agentCoreRetentionAcknowledged",
+        label: "Acknowledge 90-day Memory retention",
+        type: "toggle" as const,
+        default: false,
+        hint: "The qualified AgentCore profile retains short-term Memory events for 90 days.",
+        meta: { visibleWhen: { key: "provider", value: "aws_agentcore" } },
       },
       {
         key: "lifecycleMode",

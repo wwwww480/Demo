@@ -482,7 +482,7 @@ export function resolvePaperclipRunnerProviderProfile(
     );
   }
 
-  if (!["codex", "claude_managed", "acpx"].includes(candidate)
+  if (!["codex", "claude_managed", "aws_agentcore", "acpx"].includes(candidate)
       || (candidate === "acpx" && !["claude", "codex"].includes(String(config.acpxAgent ?? "claude")))) {
     throw new PaperclipRunnerProviderProfileError(
       "paperclip_runner_provider_unsupported",
